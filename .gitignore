@@ -12,7 +12,12 @@ Chat.txt
 
 # Large raw downloads (re-create with scripts/ — see README "Reproduce")
 data/raw/air/
-data/raw/lidar/
+# Keep the point-cloud cache local. Publish the derived surfaces used by the pilot.
+data/raw/lidar/*
+!data/raw/lidar/dsm_1m.tif
+!data/raw/lidar/dtm_1m.tif
+!data/raw/lidar/density_1m.tif
+!data/raw/lidar/class_only/
 data/raw/naip/
 data/raw/sentinel2/
 data/raw/landsat_lst/

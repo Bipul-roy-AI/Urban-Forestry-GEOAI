@@ -152,7 +152,7 @@ outputs/         Metrics (JSON/CSV) and maps (PNG)
 
 ## Reproduce
 
-Large raw files (LiDAR, imagery, heat rasters, ~1 GB) are **not** in the repository; the scripts download or rebuild them.
+Download the [derived LiDAR surfaces and published GIS exports](outputs/README.md) directly. The scripts below retrieve the original point clouds and imagery and rebuild the model runs.
 
 ```bash
 pip install -r requirements.txt
