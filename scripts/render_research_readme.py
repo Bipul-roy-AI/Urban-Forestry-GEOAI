@@ -449,6 +449,27 @@ def shortlist_result():
     )
 
 
+def bronx_result():
+    records = {
+        r["species"]: r
+        for r in rows("outputs/bronx_crowns/species_summary.csv")
+        if r["connectivity"] == "8"
+    }
+    used = sum(int(r["accepted"]) for r in records.values())
+    sampled = sum(int(r["sampled"]) for r in records.values())
+    hop = records["Ostrya virginiana"]
+    oak = records["Quercus bicolor"]
+    img = source_image("outputs/bronx_crowns/bronx_crown_comparison.png")
+    return article(
+        "Checking the assumed crown widths against Bronx canopy",
+        f"""<p>For trees with measured 7–9 inch trunk diameters, {used} of {sampled} sampled stems could be attributed to isolated canopy patches on the city’s 2017 land-cover map.</p>
+                   <figure><img src="{img}"></figure>
+                   <p>American hophornbeam had a median mapped diameter of <strong>{float(hop["median_m"]):.2f} m</strong>, compared with a 7.0 m design width. Swamp white oak had a median of <strong>{float(oak["median_m"]):.2f} m</strong>, compared with 8.0 m in the plan.</p>
+                   <p class="note">Only one black gum qualified. Crown overlap and survey-date differences limit inference. The patch measurements can inform a shade sensitivity test; the published shortlist still uses its original crown assumptions.</p>""",
+        "Sources · NYC Parks 2015–16 Street Tree Census and NYC OTI 2017 land cover. The protocol was committed before raster extraction.",
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--chromium", help="Path to a local Chromium executable")
@@ -468,6 +489,7 @@ def main():
             ("plan-tradeoffs", plan_tradeoffs()),
             ("matched-native", native_result()),
             ("first-20", shortlist_result()),
+            ("bronx-crowns", bronx_result()),
         ]
         for name, body in figures:
             page.set_content(

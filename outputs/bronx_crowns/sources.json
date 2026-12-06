@@ -1,0 +1,13 @@
+{
+  "census_url": "https://data.cityofnewyork.us/d/uvpi-gqnh",
+  "living_bronx_stems": 80585,
+  "census_csv_sha256": "c1df45e2c5eee0c9735d715362b0e5cd2e66e1cd7e61d4a64b62a6decf770488",
+  "land_cover_url": "https://data.cityofnewyork.us/d/he6d-2qns",
+  "raster_mirror": "https://data.source.coop/betanyc/nyc-land-cover-2017/land-cover-2017/nyc-land-cover-2017.tif",
+  "raster_sha256": "0d5ad51326f4577ac08147edb137422037b0e1e2ead74fdc22f5beec281c58a5",
+  "crs": "EPSG:2263",
+  "pixel_us_survey_ft": 0.5,
+  "canopy_class": 1,
+  "nodata": 0,
+  "window_width_pixels": 159
+}

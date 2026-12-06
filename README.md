@@ -11,3 +11,5 @@
 [![Matched native and balanced plans. With the same 97 sites and 23 soil expansions, the plans added 911.3 and 909.0 m² of modeled shade, respectively. Both reduced core mean sidewalk radiant temperature from 58.94 to 58.24 °C on 24 June 2025.](docs/images/research/matched-native.png)](outputs/README.md)
 
 [![Which 20 trees first? The map locates the selected sites, and the graph compares added shade across four held-out hours on 23 June 2024. The shade-first plan averaged 523.0 m² versus 316.5 m² for the heat-first plan, a 206.5 m² difference. Twelve of the shade-first trees relied on assumed crown dimensions.](docs/images/research/first-20.png)](outputs/first20/README.md)
+
+[![Independent Bronx canopy check. Of 81 sampled census stems, 37 had attributable patches. Median area-equivalent diameter was 5.66 m for American hophornbeam and 4.99 m for swamp white oak, compared with design widths of 7.0 m and 8.0 m. Black gum had one qualifying tree.](docs/images/research/bronx-crowns.png)](outputs/bronx_crowns/README.md)

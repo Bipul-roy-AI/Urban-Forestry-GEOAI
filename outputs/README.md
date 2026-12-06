@@ -4,6 +4,8 @@ Open the [street exposure map](mott_haven_street_exposure.png) for an overview o
 
 [First 20 planting priorities, scenario comparisons and verification](first20/README.md)
 
+[Bronx crown-width comparison, canopy footprints and exclusions](bronx_crowns/README.md)
+
 ## Street heat and air pollution
 
 | File | Coverage and units |
