@@ -29,6 +29,23 @@ The site filters cover recorded wires, sidewalk width, and the repository's park
 
 American hornbeam accounts for 43 of the 97 proposed trees. It meets the diversity rule across retained and proposed trees combined. A planner who wants a more diverse new cohort can impose an additional limit and rerun the comparison. The species choices represent one feasible assignment. The new cohort includes 43 hornbeams whose evidence specifically covers subsp. *virginiana*, and 17 American lindens with evidence for named native varieties. The study does not establish nursery stock provenance. Species-specific municipal notes, including cultivar guidance, accompany the site CSV. Generic serviceberry and hawthorn records need a named taxon before they can enter this pool.
 
+## Where are the heat and air pollution?
+
+![Sidewalk radiant heat, cooling with the native plan, nitrogen dioxide and fine particles in Mott Haven](../outputs/mott_haven_street_exposure.png)
+
+The heat panels show a four-hour mean from the 24 June 2025 SOLWEIG run on a 1 m sidewalk grid. The cooling panel subtracts the native plan from the historical-surface baseline. Darker blue marks a larger reduction. The example values below average the mapped sidewalk within 10 m of each planting point. The reduction reflects the whole planting plan, including neighbouring trees.
+
+| Planting point | Sidewalk sampled | Existing radiant temperature | With native planting | Annual NO₂ on nearest road segment | Annual PM₂.₅ on nearest road segment |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A · 7 Bruckner Boulevard | 62 m² | 72.9 °C | 64.1 °C | 14.2 ppb | 6.6 µg/m³ |
+| B · 313 East 141st Street | 81 m² | 71.1 °C | 54.3 °C | 9.7 ppb | 5.8 µg/m³ |
+
+The lower panels show NYS DEC annual modeled concentrations on 147 road segments intersecting the study boundary for each pollutant, based on the 1 July 2022–30 June 2023 mobile-monitoring campaign. The ranges inside the pilot are 6.5–22.0 ppb for nitrogen dioxide and 5.6–8.7 µg/m³ for PM₂.₅, rounded to one decimal. The air values for A and B come from road segments about 14 m and 5 m from the planting points, respectively. These historical annual estimates cannot establish pollution on the 2025 heat-study day or a pollution change caused by planting. [DEC Bronx study](https://storymaps.arcgis.com/stories/70a8f9595a8c4f669bce0afd46b19380) · [Interactive Bronx air map](https://experience.arcgis.com/experience/08b1dcca4fa24f26a77d31ac9cd1ff91/page/Bronx/) · [DEC modeling methods](https://storymaps.arcgis.com/stories/45dbe1a32753463686e11203f6173ba2).
+
+- [Site exposure table](../outputs/mott_haven_site_exposure.csv). All 97 proposed planting sites include nearby annual air estimates, source segment IDs, number of passes and point-to-segment distance in metres. Nine points have no mapped sidewalk pixel within 10 m, so their heat fields are blank. The 10 m sampling circles can overlap.
+- [Two-band heat GeoTIFF](../outputs/mott_haven_sidewalk_heat.tif). Band 1 is baseline mean radiant temperature in °C. Band 2 is the reduction in °C under the native plan. The file uses EPSG:32618 at 1 m resolution, with NoData outside the modeled core sidewalks.
+- [NYCCAS air grid](../outputs/mott_haven_air_cells.geojson). A second, independent view gives annual NO₂ and PM₂.₅ for December 2023–December 2024. The extract retains the full 12 source cells intersecting the pilot and their original 300 m resolution. The city data dictionary identifies these as year 16 layers. [NYC Health open data and dictionary](https://data.cityofnewyork.us/d/q68s-8qxv).
+
 ## Reading the maps
 
 - [Planting locations](../outputs/native_pilot_sites.geojson) and [full site table](../data/processed/optimiser/plan_native_matched_K30.csv). The CSV contains metre coordinates in EPSG:32618. The GeoJSON uses longitude and latitude.
@@ -63,6 +80,7 @@ python scripts/download_naip.py --end-year 2023
 python scripts/refine_lidar.py --naip-file data/raw/naip/naip_2023_context.tif
 python scripts/solweig_scenarios.py --naip-file data/raw/naip/naip_2023_context.tif --include-current --plans balanced_K30 native_matched_K30 --output-dir data/processed/solweig/native_comparison
 python scripts/native_pilot_heat.py data/processed/solweig/native_comparison
+python scripts/street_exposure.py
 ```
 
 For offline NAIP tile reuse, pass `--tile-cache` to the NAIP downloader with a directory of original GeoTIFFs named by STAC item ID. The heat run expects the 2022–23 mosaic in the pilot NAIP directory.

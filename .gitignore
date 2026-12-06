@@ -11,6 +11,7 @@ __pycache__/
 Chat.txt
 
 # Large raw downloads (re-create with scripts/ — see README "Reproduce")
+data/raw/air/
 data/raw/lidar/
 data/raw/naip/
 data/raw/sentinel2/
