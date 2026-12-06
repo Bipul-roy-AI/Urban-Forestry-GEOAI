@@ -14,7 +14,7 @@ The Mott Haven shade-first plan used assumed crown dimensions at 12 of its first
 
 A dash means fewer than the five accepted patches specified in the protocol. The planning widths describe the selected sites under the pilot’s space and soil assumptions. The mapped diameters describe Bronx census locations. These are different populations.
 
-**Implication for the shortlist.** Five American hophornbeam and two swamp white oak selections use widths larger than their respective Bronx sample medians. Two of the oak selections are the first two sites in the shade-first ranking. A subsequent sensitivity experiment can test how much these seven placements depend on the assumed widths. For the four black gum selections, the one available patch cannot support a species-level update. The original 523.0 m² shade result still describes the original scenario.
+**Implication for the shortlist.** Five American hophornbeam and two swamp white oak selections use widths larger than their respective Bronx sample medians. Two of the oak selections are the first two sites in the shade-first ranking. The [subsequent fixed-plan sensitivity experiment](fixed_plans/README.md) tested how these width assumptions affect the published shade advantage. For the four black gum selections, the one available patch cannot support a species-level update. The original 523.0 m² shade result still describes the original scenario.
 
 ## Sample and attribution
 

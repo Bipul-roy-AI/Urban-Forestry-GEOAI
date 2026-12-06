@@ -465,8 +465,35 @@ def bronx_result():
         f"""<p>For trees with measured 7–9 inch trunk diameters, {used} of {sampled} sampled stems could be attributed to isolated canopy patches on the city’s 2017 land-cover map.</p>
                    <figure><img src="{img}"></figure>
                    <p>American hophornbeam had a median mapped diameter of <strong>{float(hop["median_m"]):.2f} m</strong>, compared with a 7.0 m design width. Swamp white oak had a median of <strong>{float(oak["median_m"]):.2f} m</strong>, compared with 8.0 m in the plan.</p>
-                   <p class="note">Only one black gum qualified. Crown overlap and survey-date differences limit inference. The patch measurements can inform a shade sensitivity test; the published shortlist still uses its original crown assumptions.</p>""",
+                   <p class="note">Only one black gum qualified. Crown overlap and survey-date differences limit inference. The patch measurements supply the widths for the fixed-plan sensitivity test in the next figure.</p>""",
         "Sources · NYC Parks 2015–16 Street Tree Census and NYC OTI 2017 land cover. The protocol was committed before raster extraction.",
+    )
+
+
+def bronx_shade_result():
+    records = {
+        r["scenario"]: r
+        for r in rows("outputs/bronx_crowns/fixed_plans/shade_summary.csv")
+    }
+    columns = ["shade_first_m2", "heat_first_m2", "difference_m2"]
+    labels = [
+        ("original", "Original crowns"),
+        ("q25", "Bronx lower quartile"),
+        ("median", "Bronx median"),
+        ("q75", "Bronx upper quartile"),
+    ]
+    values = [
+        [label] + [f"{float(records[k][c]):.2f}" for c in columns]
+        for k, label in labels
+    ]
+    d = float(records["median"]["difference_m2"])
+    return article(
+        "Does shade-first placement still lead with smaller crowns?",
+        f"""<p>We kept both 20-tree planting plans fixed and changed only the widths supported by the Bronx comparison, up to each site’s original design cap. Seven trees in each plan received smaller widths.</p>
+                   {table(["Width scenario", "Shade-first (m²)", "Heat-first (m²)", "Difference (m²)"], values)}
+                   <p>At the Bronx median widths, the shade-first locations provided <strong>{d:.1f} m² more modeled sidewalk shade</strong> on average. They provided more shade at all four hours on 23 June 2024.</p>
+                   <p class="note">The original result was already known. The quartiles are sensitivity scenarios for isolated Bronx canopy patches. All tree heights and soil allocations were held fixed. This comparison tests the existing locations.</p>""",
+        "Sources · First-20 hourly shade archive, Bronx canopy comparison and fixed-plan scenario exports. All 24 original hourly plan totals were reproduced.",
     )
 
 
@@ -490,6 +517,7 @@ def main():
             ("matched-native", native_result()),
             ("first-20", shortlist_result()),
             ("bronx-crowns", bronx_result()),
+            ("bronx-shade", bronx_shade_result()),
         ]
         for name, body in figures:
             page.set_content(

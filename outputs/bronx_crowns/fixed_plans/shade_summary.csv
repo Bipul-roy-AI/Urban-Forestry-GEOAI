@@ -1,0 +1,5 @@
+scenario,heat_first_m2,shade_first_m2,difference_m2,heat_first_change_m2,shade_first_change_m2
+original,316.5,523.0,206.5,0.0,0.0
+q25,250.25,426.25,176.0,-66.25,-96.75
+median,263.5,452.5,189.0,-53.0,-70.5
+q75,282.0,477.0,195.0,-34.5,-46.0

@@ -13,3 +13,5 @@
 [![Which 20 trees first? The map locates the selected sites, and the graph compares added shade across four held-out hours on 23 June 2024. The shade-first plan averaged 523.0 m² versus 316.5 m² for the heat-first plan, a 206.5 m² difference. Twelve of the shade-first trees relied on assumed crown dimensions.](docs/images/research/first-20.png)](outputs/first20/README.md)
 
 [![Independent Bronx canopy check. Of 81 sampled census stems, 37 had attributable patches. Median area-equivalent diameter was 5.66 m for American hophornbeam and 4.99 m for swamp white oak, compared with design widths of 7.0 m and 8.0 m. Black gum had one qualifying tree.](docs/images/research/bronx-crowns.png)](outputs/bronx_crowns/README.md)
+
+[![Fixed-plan shade sensitivity. Applying the capped Bronx median widths to the same 20 locations per strategy gave 452.50 m² of additional shaded sidewalk under shade-first placement and 263.50 m² under heat-first placement. The 189.00 m² advantage persisted across the four hours on 23 June 2024.](docs/images/research/bronx-shade.png)](outputs/bronx_crowns/fixed_plans/README.md)
