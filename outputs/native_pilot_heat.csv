@@ -1,0 +1,4 @@
+plan,day,core_sidewalk_m2,mean_tmrt_c,mean_change_c,cooled_gt10c_m2,warmed_gt1c_m2,cooler_gt1c_vs_balanced_m2,warmer_gt1c_vs_balanced_m2
+current,2025-06-24,64274,58.943,0.0,0,0,0,4011
+balanced,2025-06-24,64274,58.244,-0.698,1750,0,0,0
+native,2025-06-24,64274,58.244,-0.698,1750,0,31,40

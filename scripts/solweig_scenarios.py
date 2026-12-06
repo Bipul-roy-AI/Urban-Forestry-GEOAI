@@ -7,7 +7,7 @@ Usage:
 
 Engine: `solweig` 0.1.0b103 (UMEP-dev; experimental Rust/Python port, parity-tested vs reference UMEP).
 Domain: Area A core bbox + 150 m buffer, 1 m grid (EPSG:32618).
-Surfaces (LiDAR 2017): DSM = ground + buildings; CDSM = canopy height above ground; DEM = DTM.
+Surfaces (historical USGS NY_NewYorkCity LiDAR): DSM = ground + buildings; CDSM = canopy height above ground; DEM = DTM.
 Ground materials (audit fix): UMEP land-cover grid: 2 buildings (NYC footprints), 7 water (NAIP NDWI > 0.2),
   5 grass where NAIP NDVI > 0.2 and no building, otherwise 1 dark asphalt. Sidewalk polygons are always paved
   (imagery sees the crown, not the pavement under it); water only where ground elevation < 1.5 m (shadows
@@ -29,8 +29,8 @@ Weather: 24 Jun 2025; ERA5 air temperature shifted by -2.4 C to match the mean o
 Shadow reach capped at 150 m (machine tile limit).
 Outputs: data/processed/solweig/<scenario>/tmrt/*.tif, georeferenced (EPSG:32618) after the run.
 """
+import argparse
 import json
-import sys
 from pathlib import Path
 
 import geopandas as gpd
@@ -44,7 +44,14 @@ from rasterio.windows import from_bounds
 
 ROOT = Path(__file__).resolve().parents[1]
 L = ROOT / "data/raw/lidar"
-OUT = ROOT / "data/processed/solweig"; OUT.mkdir(parents=True, exist_ok=True)
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--plans", nargs="+", help="plan file stems, e.g. balanced_K30")
+parser.add_argument("--include-current", action="store_true", help="also simulate existing canopy with selected plans")
+parser.add_argument("--naip-file", type=Path, help="specific NAIP mosaic for the material map")
+parser.add_argument("--output-dir", type=Path, default=ROOT / "data/processed/solweig")
+args = parser.parse_args()
+OUT = args.output_dir
+OUT.mkdir(parents=True, exist_ok=True)
 TA_OFFSET = -2.4
 DAY = "2025-06-24"
 HOURS_EST = list(range(6, 20))          # 07-20 EDT
@@ -68,7 +75,7 @@ dsm_b = np.where(bldg, np.maximum(dsm, dtm + 2.5), dtm).astype("float32")
 H, W = dtm.shape
 
 # ---- ground materials from NAIP ----
-with rasterio.open(next((ROOT / "data/raw/naip").glob("naip_*_context.tif"))) as n:
+with rasterio.open(args.naip_file or next((ROOT / "data/raw/naip").glob("naip_*_context.tif"))) as n:
     band = {}
     for i, k in ((1, "r"), (2, "g"), (4, "nir")):
         a = np.zeros((H, W), "float32")
@@ -108,10 +115,11 @@ def add_trees(points, dims):
 
 
 SCEN = {}
-args = sys.argv[1:]
-if args and args[0] == "--plans":
+if args.plans:
+    if args.include_current:
+        SCEN["S0_current"] = chm
     geom = sites.set_index("ps_id").geometry
-    for name in args[1:]:
+    for name in args.plans:
         p = pd.read_csv(ROOT / f"data/processed/optimiser/plan_{name}.csv")
         p = p[p.species.fillna("") != ""]
         dims = [CROWN["medium"] if (r.size_class == "large" and not r.expanded_soil) else CROWN[r.size_class] for r in p.itertuples()]

@@ -4,8 +4,9 @@ trees are both in classes 1/17. Rebuild building mask and canopy height from:
   - thin-object removal (morphological opening) to drop poles, wires, signs
   - NAIP NDVI > 0.2 (leaf-on 2022) to keep only vegetated cells, when NAIP exists
 Writes data/raw/lidar/{bldg_1m,chm_1m,canopy_mask_1m}.tif and updates _lidar_summary.json.
-Caveat: LiDAR 2017 vs NAIP 2022 vs footprints 2026, so trees removed or planted in between disagree.
+The LiDAR, NAIP imagery and city footprints have different vintages. See docs/Native_Pilot.md for the LiDAR acquisition-date check.
 """
+import argparse
 import json
 from pathlib import Path
 
@@ -29,7 +30,10 @@ ndsm = np.clip(dsm - dtm, 0, None)
 cand = (ndsm > 2.0) & (bldg == 0)
 cand = ndimage.binary_opening(cand, structure=np.ones((3, 3)))  # remove poles/wires/sign posts
 
-naip_f = next((ROOT / "data/raw/naip").glob("naip_*_context.tif"), None) if (ROOT / "data/raw/naip").exists() else None
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--naip-file", type=Path, help="specific leaf-on mosaic for canopy refinement")
+args = parser.parse_args()
+naip_f = args.naip_file or (next((ROOT / "data/raw/naip").glob("naip_*_context.tif"), None) if (ROOT / "data/raw/naip").exists() else None)
 used_ndvi = False
 if naip_f:
     with rasterio.open(naip_f) as n:
