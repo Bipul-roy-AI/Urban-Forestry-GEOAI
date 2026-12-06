@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#183c32" />
+    <title>Mott Haven · 3D planting planner</title>
+    <link rel="stylesheet" href="vendor/maplibre-gl.css" />
+    <link rel="stylesheet" href="planner.css" />
+    <script defer src="vendor/maplibre-gl.js"></script>
+    <script defer src="planner.js"></script>
+  </head>
+  <body>
+    <header class="mast">
+      <a
+        class="brand"
+        href="https://bipul-roy-ai.github.io/#study-urban-forestry"
+        ><span class="mark" aria-hidden="true"></span>Urban Forestry GeoAI</a
+      >
+      <span class="mast-rule"></span
+      ><span class="mast-sub">Interactive atlas</span>
+      <a
+        class="research"
+        href="https://github.com/Bipul-roy-AI/Urban-Forestry-GEOAI/tree/main/interface/3d"
+        >Data &amp; methods</a
+      >
+    </header>
+    <main>
+      <aside id="controls" class="panel" aria-label="Planting controls">
+        <div class="place">
+          <p class="locality">South Bronx, New York</p>
+          <h1>Mott Haven</h1>
+          <p class="descriptor">
+            3D street-tree planner
+            <a class="jump-back" href="#atlas">View map</a>
+          </p>
+        </div>
+        <fieldset id="scenarios" class="scenarios">
+          <legend>Planting scenario</legend>
+          <label
+            ><input type="radio" name="plan" value="baseline" /><span
+              ><strong>Existing landscape</strong
+              ><small>Historical buildings and canopy</small></span
+            ></label
+          >
+          <label
+            ><input type="radio" name="plan" value="shade_first" checked /><span
+              ><strong>Shade-first</strong
+              ><small>Prioritise additional sidewalk shade</small></span
+            ></label
+          >
+          <label
+            ><input type="radio" name="plan" value="heat_first" /><span
+              ><strong>Heat-first</strong
+              ><small>Prioritise hotter planting sites</small></span
+            ></label
+          >
+          <label
+            ><input type="radio" name="plan" value="sketch" /><span
+              ><strong>Custom layout</strong
+              ><small>Place and export your own trial trees</small></span
+            ></label
+          >
+        </fieldset>
+        <div class="setting" id="widthSetting">
+          <label for="width">Crown width</label
+          ><select id="width">
+            <option value="median">Bronx median, capped</option>
+            <option value="original">Original design</option>
+          </select>
+        </div>
+        <div class="result" aria-live="polite">
+          <div class="result-top">
+            <span>Added sidewalk shade</span><strong id="shade">—</strong>
+          </div>
+          <p id="resultNote">Mean across four hours · 23 June 2024</p>
+        </div>
+        <div class="setting site-setting">
+          <label for="site">Inspect a proposed tree</label
+          ><select id="site">
+            <option value="">Choose by rank or address</option>
+          </select>
+        </div>
+        <div id="sketchControls" hidden>
+          <div class="dimensions">
+            <label
+              >Height (m)<input
+                id="trialHeight"
+                type="number"
+                min="1"
+                max="60"
+                step="0.1"
+                value="9"
+                required /></label
+            ><label
+              >Crown width (m)<input
+                id="trialWidth"
+                type="number"
+                min="1"
+                max="40"
+                step="0.1"
+                value="6"
+                required
+            /></label>
+          </div>
+          <div class="sketch-actions">
+            <button type="button" id="applyTree">Place tree</button
+            ><button type="button" id="removeTree">Remove</button
+            ><button type="button" id="download">Export GeoJSON</button>
+          </div>
+        </div>
+        <section id="inspection" aria-live="polite">
+          <h2>Site details</h2>
+          <p>Select a tree, building or sidewalk on the map.</p>
+        </section>
+      </aside>
+      <section id="atlas" class="atlas" aria-label="Interactive study map">
+        <div class="map-tools">
+          <div class="overlay">
+            <label for="overlay">Map layer</label>
+            <select id="overlay">
+              <option value="shade">Additional sidewalk shade</option>
+              <option value="heat">Baseline radiant heat</option>
+              <option value="no2">Annual nitrogen dioxide</option>
+              <option value="pm25">Annual fine particles</option>
+              <option value="aerial">Aerial imagery only</option>
+            </select>
+          </div>
+          <div class="camera">
+            <a class="mobile-jump" href="#controls">Controls</a
+            ><button
+              id="tilt"
+              type="button"
+              aria-pressed="true"
+              title="Switch between a pitched and overhead view"
+            >
+              3D view</button
+            ><button id="reset" type="button" title="Show the full study area">
+              Overview
+            </button>
+          </div>
+        </div>
+        <div class="viewport">
+          <div
+            id="map"
+            aria-label="Map of Mott Haven. Use the arrow keys to pan and plus or minus to zoom."
+          ></div>
+          <div id="status" role="status">Loading the Mott Haven scene…</div>
+          <div class="legend">
+            <div class="legend-title" id="legendTitle">
+              Added shade per sidewalk
+            </div>
+            <div id="swatches"></div>
+            <p id="legendText"></p>
+            <div class="keys">
+              <span><i class="dot proposed"></i>Proposed tree</span
+              ><span><i class="dot canopy"></i>Existing canopy</span>
+            </div>
+          </div>
+        </div>
+        <footer>
+          <span>Third Avenue–Graham Triangle · 0.478 km² pilot</span
+          ><span>NYC Open Data · USGS · USDA NAIP · NYS DEC</span>
+        </footer>
+      </section>
+    </main>
+    <noscript
+      >This interactive planner requires JavaScript.
+      <a
+        href="https://github.com/Bipul-roy-AI/Urban-Forestry-GEOAI/tree/main/outputs/bronx_crowns/fixed_plans"
+        >Open the mapped results and tables.</a
+      ></noscript
+    >
+  </body>
+</html>

@@ -15,3 +15,5 @@
 [![Independent Bronx canopy check. Of 81 sampled census stems, 37 had attributable patches. Median area-equivalent diameter was 5.66 m for American hophornbeam and 4.99 m for swamp white oak, compared with design widths of 7.0 m and 8.0 m. Black gum had one qualifying tree.](docs/images/research/bronx-crowns.png)](outputs/bronx_crowns/README.md)
 
 [![Fixed-plan shade sensitivity. Applying the capped Bronx median widths to the same 20 locations per strategy gave 452.50 m² of additional shaded sidewalk under shade-first placement and 263.50 m² under heat-first placement. The 189.00 m² advantage persisted across the four hours on 23 June 2024.](docs/images/research/bronx-shade.png)](outputs/bronx_crowns/fixed_plans/README.md)
+
+[![Interactive 3D planting planner for Mott Haven. The map shows historical building heights and canopy alongside the proposed shade-first trees and modeled additional shade by sidewalk. Open the planner to compare scenarios or sketch a layout.](docs/images/research/planner-3d.webp)](https://bipul-roy-ai.github.io/urban-forestry/)
