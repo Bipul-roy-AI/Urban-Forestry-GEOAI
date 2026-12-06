@@ -1,0 +1,29 @@
+# Mott Haven exports
+
+Open the [street exposure map](mott_haven_street_exposure.png) for an overview of pedestrian radiant heat and modeled air pollution. For GIS analysis, download the GeoTIFF and GeoJSON files below. The [study methods](../docs/Native_Pilot.md) describe the public sources, scenario assumptions and site checks.
+
+## Street heat and air pollution
+
+| File | Coverage and units |
+| --- | --- |
+| [Street exposure map (PNG)](mott_haven_street_exposure.png) | Existing sidewalk heat, modeled cooling under native planting, annual NO₂ and annual PM₂.₅ |
+| [Sidewalk heat and cooling (GeoTIFF)](mott_haven_sidewalk_heat.tif) | 1 m pixels, EPSG:32618. Band 1 is baseline mean radiant temperature in °C. Band 2 is the reduction in °C with the native plan. Four afternoon hours on 24 June 2025 |
+| [Site exposure (CSV)](mott_haven_site_exposure.csv) | All 97 proposed planting sites. Heat is averaged over mapped sidewalks within 10 m. Air values come from the nearest modeled road segment, with distance and sampling passes |
+| [Site heat only (CSV)](mott_haven_site_heat.csv) | Addressed planting points with mapped sidewalk within 10 m. Includes area sampled, baseline mean radiant temperature and modeled reduction |
+| [Road-segment nitrogen dioxide (GeoJSON)](mott_haven_no2_road_segments.geojson) | NYS DEC annual modeled NO₂ in ppb. Includes segment ID and mobile-monitoring passes |
+| [Road-segment fine particulate matter (GeoJSON)](mott_haven_pm25_road_segments.geojson) | NYS DEC annual modeled PM₂.₅ in µg/m³. Includes segment ID and mobile-monitoring passes |
+| [Neighborhood air grid (GeoJSON)](mott_haven_air_cells.geojson) | NYC Health annual NO₂ and PM₂.₅ for December 2023–December 2024. The 12 intersecting cells retain their original 300 m resolution |
+
+Each road layer covers 147 segments clipped to the study boundary. Concentrations apply to the original modeled segments over July 2022–June 2023. The GeoJSON layers use longitude and latitude. Site-table coordinates use EPSG:32618. [NYS DEC Bronx air monitoring](https://storymaps.arcgis.com/stories/70a8f9595a8c4f669bce0afd46b19380) · [NYC Health air grids](https://data.cityofnewyork.us/d/q68s-8qxv)
+
+## Planting, shade and thermal scenarios
+
+| File | Contents |
+| --- | --- |
+| [Planting locations (GeoJSON)](native_pilot_sites.geojson) · [Full site decisions (CSV)](../data/processed/optimiser/plan_native_matched_K30.csv) | Proposed native planting and deferred sites, species, soil treatment and site-check flags |
+| [Species screening (CSV)](native_species_screen.csv) · [Native-status evidence (CSV)](../data/species/nyc_native_pilot_evidence.csv) | Screening of the pilot palette and cited evidence for eligible taxa |
+| [Sidewalk shade comparison (PNG)](native_pilot_shade.png) | Shade map and hourly comparison for three hot afternoons |
+| [Hourly shade (CSV)](native_hourly_shade.csv) · [Shade by sidewalk (GeoJSON)](native_sidewalk_shade.geojson) | Additional shaded area under the balanced and native plans at two assumed crown sizes |
+| [Paired thermal results (CSV)](native_pilot_heat.csv) | Existing, balanced and native modeled radiant temperature across the core sidewalks on 24 June 2025 |
+
+The [project overview](../README.md) also covers the original balanced-plan maps, optimization outputs and condition-model results.

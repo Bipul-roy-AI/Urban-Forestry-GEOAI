@@ -1,4 +1,4 @@
-"""Download NYC 2017 LiDAR (USGS 3DEP EPT 'NY_NewYorkCity', public AWS) for the Area A
+"""Download pilot LiDAR (USGS 3DEP EPT 'NY_NewYorkCity', public AWS) for the Area A
 context bbox and grid it to 1 m rasters without PDAL.
 
 EPT is EPSG:3857 (z in metres). We read every octree node that intersects the AOI,
@@ -13,6 +13,7 @@ Outputs -> data/raw/lidar/ ; node cache -> data/raw/lidar/_ept_cache/
 import io
 import json
 import math
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -72,8 +73,18 @@ print("nodes intersecting AOI:", len(keys))
 def fetch(k):
     f = CACHE / f"{k}.laz"
     if not f.exists():
-        r = requests.get(f"{EPT}/ept-data/{k}.laz", timeout=300); r.raise_for_status()
-        f.write_bytes(r.content)
+        for attempt in range(4):
+            try:
+                r = requests.get(f"{EPT}/ept-data/{k}.laz", timeout=(20, 90))
+                r.raise_for_status()
+                tmp = f.with_suffix(".part")
+                tmp.write_bytes(r.content)
+                tmp.replace(f)
+                break
+            except requests.RequestException:
+                if attempt == 3:
+                    raise
+                time.sleep(2 ** attempt)
     return f
 
 

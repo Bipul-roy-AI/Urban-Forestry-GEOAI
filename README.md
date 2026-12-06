@@ -25,7 +25,7 @@ flowchart LR
 
 | Step | What it does | Main data |
 |---|---|---|
-| **1. Site layer** | Describes every planting space and reconciles its status with the tree record. Conflicting records are sent to review | NYC Open Data, USGS LiDAR 2017, NAIP, Landsat 8/9, ECOSTRESS, Sentinel-2, PLUTO, SSURGO |
+| **1. Site layer** | Describes every planting space and reconciles its status with the tree record. Conflicting records are sent to review | NYC Open Data, USGS LiDAR (acquisition year under review), NAIP, Landsat 8/9, ECOSTRESS, Sentinel-2, PLUTO, SSURGO |
 | **2. Species knowledge base** | 41 NYC-approved species plus 8 common local trees, every value with a source; conflicts between sources are kept visible | NYC Parks, USDA PLANTS, NY Flora Atlas, USFS/NIACS, Xerces, UF fact sheets, peer-reviewed papers |
 | **3. Condition-risk score** | Ranks sites by the recorded condition of small trees in similar places. A relative score, **not** a survival probability | 20,309 small Bronx trees from NYC Forestry records |
 | **4. Heat model** | Simulates afternoon pedestrian radiant heat (Tmrt) at 1 m on the hottest clear day of 2019–2025, with and without new trees | SOLWEIG (UMEP), LiDAR, ERA5 adjusted to observed temperatures |
@@ -93,6 +93,10 @@ An external audit and a code review found errors in the first version. All were 
 | Diversity rule lacked the family limit | Species 10%, genus 20%, family 30% |
 
 ---
+
+## Native planting comparison
+
+The [Mott Haven native planting study](docs/Native_Pilot.md) compares the published balanced plan with a plan using named tree species documented as native to New York City. It includes a site map, per-sidewalk shade estimates and a paired heat simulation. [Download the pilot maps, GIS layers and tables](outputs/README.md).
 
 ## Try the interface
 
