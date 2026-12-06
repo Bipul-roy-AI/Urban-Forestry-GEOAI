@@ -17,3 +17,5 @@
 [![Fixed-plan shade sensitivity. Applying the capped Bronx median widths to the same 20 locations per strategy gave 452.50 m² of additional shaded sidewalk under shade-first placement and 263.50 m² under heat-first placement. The 189.00 m² advantage persisted across the four hours on 23 June 2024.](docs/images/research/bronx-shade.png)](outputs/bronx_crowns/fixed_plans/README.md)
 
 [![Interactive 3D planting planner for Mott Haven. The map shows historical building heights and canopy alongside the proposed shade-first trees and modeled additional shade by sidewalk. Open the planner to compare scenarios or sketch a layout.](docs/images/research/planner-3d.webp)](https://bipul-roy-ai.github.io/urban-forestry/)
+
+[![Software, data and research references for the Mott Haven planner. MapLibre GL JS renders the scene, UMEP Developers’ SOLWEIG port supplies the archived radiant-heat baseline, and pvlib supplies solar positions for the study’s geometric shade calculation. Open the references for the original publications, data providers and software licenses.](docs/images/research/planner-credits.webp)](https://bipul-roy-ai.github.io/urban-forestry/credits.html)

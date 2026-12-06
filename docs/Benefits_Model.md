@@ -23,7 +23,7 @@
 
 | Item | Setting |
 |---|---|
-| Engine | `solweig` 0.1.0b103 by UMEP-dev: an experimental Rust/Python port, parity-tested against reference UMEP. Lindberg et al. (2008), *Int J Biometeorol* 52, 697–713 |
+| Engine | `solweig` 0.1.0b103 by UMEP-dev: an experimental Rust/Python port, parity-tested against reference UMEP. [Lindberg, Holmer & Thorsson (2008), SOLWEIG](https://doi.org/10.1007/s00484-008-0162-7) · [Lindberg et al. (2018), UMEP](https://doi.org/10.1016/j.envsoft.2017.09.020) · [Software release](https://pypi.org/project/solweig/0.1.0b103/) |
 | Domain | Area A core + 150 m buffer, 1 m grid (1,234 × 1,160 px) |
 | Surfaces | DSM = ground + buildings (LiDAR 2017; NYC footprints); CDSM = refined canopy height; DEM = DTM |
 | Ground materials | 58% paved, 29% buildings, 12% grass, 1% water. From NAIP imagery and footprints. Sidewalk concrete is approximated as asphalt |

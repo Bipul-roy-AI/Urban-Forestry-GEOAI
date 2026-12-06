@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Software, data and references · Mott Haven planting planner</title>
+  <link rel="stylesheet" href="planner.css">
+  <style>
+    .references { max-width: 860px; padding: 32px 28px 54px; margin: auto; line-height: 1.48; }
+    .references h1 { font-size: clamp(32px, 5vw, 46px); margin: 8px 0 16px; }
+    .references h2 { font: normal 26px/1.2 Georgia, serif; margin: 30px 0 10px; }
+    .references p { margin: 6px 0 12px; }
+    .references a { color: #15583d; text-underline-offset: 2px; }
+    .references dl { margin: 0; }
+    .references dl > div { display: grid; grid-template-columns: minmax(120px, 24%) 1fr; gap: 18px; border-top: 1px solid var(--line); padding: 10px 0; }
+    .references dt { color: var(--green); }
+    .references dd { margin: 0; }
+    .references li { margin: 8px 0; }
+    .references ol { padding-left: 1.5em; }
+    @media (max-width: 600px) {
+      .references { padding: 20px 16px 36px; }
+      .references dl > div { grid-template-columns: 1fr; gap: 2px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="mast"><a class="brand" href="./"><span class="mark" aria-hidden="true"></span>Mott Haven planner</a><a class="research" href="https://bipul-roy-ai.github.io/#study-urban-forestry">Portfolio study</a></header>
+  <article class="references">
+    <section id="attribution" aria-labelledby="title">
+      <p class="locality">Mott Haven · Urban Forestry GeoAI</p>
+      <h1 id="title">Software, data and references</h1>
+      <p>The Mott Haven study defined the planting rules, compared the scenarios and built this interface. The map draws on the following software, models and public observations.</p>
+      <dl>
+        <div><dt>Interactive map</dt><dd>MapLibre contributors developed <strong>MapLibre GL JS 5.12.0</strong>, the renderer for the buildings, canopy and proposed trees. Its distribution credits Mapbox GL JS through v1.13, Evan Wallace’s glfx.js and Mike Bostock’s d3-color. <a href="https://github.com/maplibre/maplibre-gl-js/tree/370565ba1eef0f270347585f9d8f964e002de73f">Release source</a> · <a href="vendor/LICENSE.txt">BSD license and upstream notices</a> · <a href="vendor/THIRD-PARTY-NOTICES.txt">Bundled components</a></dd></div>
+        <div><dt>Radiant heat</dt><dd>Fredrik Lindberg, Björn Holmer and Sofia Thorsson developed SOLWEIG. The pilot ran the <strong>UMEP Developers’ Rust/Python port, 0.1.0b103</strong>, offline. The planner displays the archived 24 June 2025 baseline. <a href="https://pypi.org/project/solweig/0.1.0b103/">Software release</a> · <a href="#papers">Model and platform papers</a></dd></div>
+        <div><dt>Sidewalk shade</dt><dd>The study traced direct sunlight to 1 m sidewalk cells using historical LiDAR, proposed crowns and solar positions calculated with pvlib python. Published shade totals are averages over four hours on 23 June 2024. <a href="https://github.com/Bipul-roy-AI/Urban-Forestry-GEOAI/tree/main/outputs/bronx_crowns/fixed_plans">Calculation and exports</a> · <a href="https://doi.org/10.21105/joss.05994">pvlib citation</a></dd></div>
+        <div><dt>Public geography</dt><dd>City of New York, U.S. Geological Survey, U.S. Department of Agriculture and New York State Department of Environmental Conservation supplied the underlying geography, imagery, tree records and air-quality estimates. <a href="#datasets">Dataset records and access providers</a></dd></div>
+      </dl>
+    </section>
+    <section id="datasets">
+      <h2>Data behind the map</h2>
+      <dl>
+        <div><dt>Buildings and sidewalks</dt><dd>NYC Office of Technology and Innovation. The study estimated building heights from LiDAR and used the planimetric sidewalks as shade receptors. <a href="https://data.cityofnewyork.us/d/5zhs-2jue">Building footprints</a> · <a href="https://data.cityofnewyork.us/d/52n9-sdep">Planimetric sidewalks</a></dd></div>
+        <div><dt>Elevation and canopy</dt><dd>USGS public LiDAR collection <code>NY_NewYorkCity</code>. The study derived terrain, surface and canopy heights. The flight year remains uncertain. <a href="https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/ept.json">Point-cloud metadata</a> · <a href="https://github.com/Bipul-roy-AI/Urban-Forestry-GEOAI/blob/main/docs/Native_Pilot.md#methods-and-uncertainty">Dating evidence</a></dd></div>
+        <div><dt>Aerial photography</dt><dd>USDA National Agriculture Imagery Program. The study mosaicked 2022 and 2023 imagery accessed through Microsoft Planetary Computer. <a href="https://planetarycomputer.microsoft.com/dataset/naip">NAIP collection</a></dd></div>
+        <div><dt>Planting sites and crowns</dt><dd>NYC Parks supplied planting spaces and the 2015 Street Tree Census. The Bronx crown comparison used the city’s 2017 land-cover product via BetaNYC’s raster mirror. The USDA Forest Service Urban Tree Database supplied reference tree measurements. <a href="https://data.cityofnewyork.us/d/82zj-84is">Planting spaces</a> · <a href="https://data.cityofnewyork.us/d/uvpi-gqnh">Tree census</a> · <a href="https://data.cityofnewyork.us/d/he6d-2qns">Land cover</a> · <a href="https://github.com/Bipul-roy-AI/Urban-Forestry-GEOAI/blob/main/outputs/bronx_crowns/sources.json">Raster mirror and hashes</a> · <a href="https://doi.org/10.2737/RDS-2016-0005">USDA dataset</a></dd></div>
+        <div><dt>Species nativity</dt><dd>The New York Botanical Garden’s NYC EcoFlora checklist supplied the city-level nativity reference. NYC Parks supplied the street-tree list. The pilot documents the taxon, checklist page and decision for each eligible species. <a href="https://github.com/Bipul-roy-AI/Urban-Forestry-GEOAI/blob/main/data/species/nyc_native_pilot_evidence.csv">Taxon-level references</a> · <a href="https://github.com/Bipul-roy-AI/Urban-Forestry-GEOAI/blob/main/docs/Native_Pilot.md#species-and-sites">Checklists and screening</a></dd></div>
+        <div><dt>Air quality</dt><dd>New York State Department of Environmental Conservation commissioned Aclima, Inc. to collect mobile air-monitoring data in the Bronx. Annual modeled road-segment NO₂ and PM₂.₅ derive from the July 2022–June 2023 mobile-monitoring campaign. <a href="https://storymaps.arcgis.com/stories/70a8f9595a8c4f669bce0afd46b19380">Bronx study</a> · <a href="https://dec.ny.gov/sites/default/files/2024-07/camqualassurance.pdf">DEC quality assurance</a> · <a href="https://storymaps.arcgis.com/stories/45dbe1a32753463686e11203f6173ba2">Modeling methods</a></dd></div>
+        <div><dt>Thermal model weather</dt><dd>ECMWF’s ERA5 reanalysis, accessed through Open-Meteo. The project adjusted the hot-day air-temperature series against station maxima at Central Park and LaGuardia obtained via NOAA ACIS. <a href="https://doi.org/10.1002/qj.3803">ERA5 reference</a> · <a href="https://open-meteo.com/en/docs/historical-weather-api">Open-Meteo archive</a> · <a href="https://github.com/Bipul-roy-AI/Urban-Forestry-GEOAI/blob/main/scripts/solweig_scenarios.py">Run inputs and adjustment</a></dd></div>
+      </dl>
+    </section>
+    <section id="software">
+      <h2>Software used in the analysis</h2>
+      <p>The public scene was exported with <a href="https://geopandas.org/">GeoPandas</a> 1.2.1, <a href="https://shapely.readthedocs.io/">Shapely</a> 2.2.0, <a href="https://rasterio.readthedocs.io/">Rasterio</a> 1.5.2, <a href="https://pyproj4.github.io/pyproj/">pyproj</a> 3.8.0, <a href="https://doi.org/10.1038/s41586-020-2649-2">NumPy</a> 2.5.5 and <a href="https://python-pillow.org/">Pillow</a> 13.0.0. The installed geospatial libraries used <a href="https://gdal.org/">GDAL</a> 3.12.2, <a href="https://libgeos.org/">GEOS</a> 3.14.1 and <a href="https://proj.org/">PROJ</a> 9.8.1, projects of the <a href="https://www.osgeo.org/projects/">Open Source Geospatial Foundation</a>.</p>
+      <p>The wider study used LightGBM for recorded tree-condition risk, pymoo’s implementation of <a href="https://doi.org/10.1109/4235.996017">NSGA-II (Deb et al., 2002)</a> for the multi-objective plans, and SciPy’s <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html">HiGHS-backed mixed-integer solver</a> for the matched native-species assignment. The first-20 study used its own site-selection procedure. <a href="https://github.com/Bipul-roy-AI/Urban-Forestry-GEOAI/blob/main/requirements.txt">Pipeline dependencies</a> · <a href="https://github.com/Bipul-roy-AI/Urban-Forestry-GEOAI/blob/main/scripts/export_planner_3d.py">Scene exporter</a></p>
+      <p>The planner uses Adobe’s Source Sans Pro, upright version 2.045 in weights 300 and 600. The portfolio also uses italic version 1.095. The portfolio’s surrounding site adapts <em>Dimension</em> by HTML5 UP (AJ), distributed under CC BY 3.0. <a href="https://github.com/adobe-fonts/source-sans/tree/ce77773581f4d454f0fa985c073bb25c721bfcf5">Adobe release</a> · <a href="fonts/LICENSE-source-sans-pro.txt">SIL Open Font License 1.1</a> · <a href="https://html5up.net/dimension">Dimension</a> · <a href="https://html5up.net/license">Template license</a></p>
+    </section>
+    <section id="papers"><h2>Research references</h2>
+      <ol>
+        <li>Lindberg, F., Holmer, B. &amp; Thorsson, S. (2008). SOLWEIG 1.0 – Modelling spatial variations of 3D radiant fluxes and mean radiant temperature in complex urban settings. <em>International Journal of Biometeorology</em>, 52, 697–713. <a href="https://doi.org/10.1007/s00484-008-0162-7">DOI</a></li>
+        <li>Lindberg, F. et al. (2018). Urban Multi-scale Environmental Predictor (UMEP) – An integrated tool for city-based climate services. <em>Environmental Modelling &amp; Software</em>, 99, 70–87. <a href="https://doi.org/10.1016/j.envsoft.2017.09.020">DOI</a> · <a href="https://github.com/UMEP-dev/solweig/blob/main/CITATION.cff">Developer citation guidance</a></li>
+        <li>Anderson, K. S. et al. (2023). pvlib python: 2023 project update. <em>Journal of Open Source Software</em>, 8, 5994. <a href="https://doi.org/10.21105/joss.05994">DOI</a></li>
+        <li>Ke, G. et al. (2017). LightGBM: A highly efficient gradient boosting decision tree. <em>Advances in Neural Information Processing Systems</em>, 30. <a href="https://papers.neurips.cc/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html">Proceedings</a></li>
+        <li>Blank, J. &amp; Deb, K. (2020). pymoo: Multi-objective optimization in Python. <em>IEEE Access</em>, 8, 89497–89509. <a href="https://doi.org/10.1109/ACCESS.2020.2990567">DOI</a></li>
+        <li>Virtanen, P. et al. (2020). SciPy 1.0: Fundamental algorithms for scientific computing in Python. <em>Nature Methods</em>, 17, 261–272. <a href="https://doi.org/10.1038/s41592-019-0686-2">DOI</a></li>
+      </ol>
+    </section>
+  </article>
+</body></html>
