@@ -32,7 +32,7 @@ class SidewalkShadows:
             core
         )
         roofs = city_layer(
-            "5zhs-2jue", "5zhs-2jue_first20_buildings.geojson", select="the_geom,bin"
+            "5zhs-2jue", "5zhs-2jue_first20_buildings.geojson", select="the_geom"
         )
         self.roofs = rasterize(
             roofs.geometry, out_shape=dsm.shape, transform=self.t, dtype="uint8"

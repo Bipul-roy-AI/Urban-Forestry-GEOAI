@@ -2,6 +2,8 @@
 
 Open the [street exposure map](mott_haven_street_exposure.png) for an overview of pedestrian radiant heat and modeled air pollution. For GIS analysis, download the GeoTIFF and GeoJSON files below. The [study methods](../docs/Native_Pilot.md) describe the public sources, scenario assumptions and site checks.
 
+[First 20 planting priorities, scenario comparisons and verification](first20/README.md)
+
 ## Street heat and air pollution
 
 | File | Coverage and units |

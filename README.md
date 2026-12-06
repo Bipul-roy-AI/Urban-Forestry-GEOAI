@@ -94,7 +94,13 @@ An external audit and a code review found errors in the first version. All were 
 
 ---
 
+## Research practice
+
+For each new experiment, record the question, decision rules, comparison and evaluation criteria in Git before computing the new results. Identify the source, date, spatial scale and units of each input. Distinguish local observations, estimates transferred from another place, and design assumptions. Publish the code, GIS exports, sensitivity results and unresolved checks together. Document any later change to the protocol and which outcomes were already known when it changed.
+
 ## Native planting comparison
+
+The [first-20 planting experiment](outputs/first20/README.md) compares a heat-first shortlist with a shade-first shortlist under the same site, tree-count, soil and diversity rules.
 
 The [Mott Haven native planting study](docs/Native_Pilot.md) compares the published balanced plan with a plan using named tree species documented as native to New York City. It includes a site map, per-sidewalk shade estimates and a paired heat simulation. [Download the pilot maps, GIS layers and tables](outputs/README.md).
 

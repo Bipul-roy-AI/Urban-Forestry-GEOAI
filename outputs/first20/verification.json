@@ -1,0 +1,41 @@
+{
+  "python": "3.12.16",
+  "packages": {
+    "geopandas": "1.2.1",
+    "matplotlib": "3.10.8",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pvlib": "0.16.1",
+    "pyproj": "3.8.0",
+    "rasterio": "1.5.2",
+    "scipy": "1.18.1",
+    "shapely": "2.2.0"
+  },
+  "sha256_inputs": {
+    "docs/first20/protocol.md": "097401861e1528be4b62b7cf4e4c33df41fc10e964b7608af169e96f3c907ab1",
+    "data/species/raw/RDS-2016-0005.zip": "c0c888e2531ca58b673b7c18a30a01cbd33e90bd8b041fb3483e394bd8664faf",
+    "data/species/nyc_native_pilot_evidence.csv": "b1f5269a671e5b648c519ecb344beb5a27450d306d7b00e99de0d6e3b8aea3d8",
+    "data/species/species_kb.csv": "d5b2cc65df16ec6ec9f7a1c79485a4c7b185f2986e29492789faa7d48d5dfd8f",
+    "data/processed/sites_area_a.csv": "f83632be6f3f036b2c741ec7f1804288f51dfc62ca289bd9097eb0c0c49a831c",
+    "data/processed/optimiser/plan_native_matched_K30.csv": "cad74b49b6777c9c8f1d5dc9b8f498dcb51f10bd998cb642ad020eff3c8151d9",
+    "data/aoi/area_a_core.geojson": "43985f7e7cf6fc6fffdbf6eee97de3d8165ccc68930a8ccf04df82915fb54a0c",
+    "outputs/mott_haven_site_exposure.csv": "563d8e28fdaa61422a89d97efd991b13b92d88ae536e20c120af363c5c22bb04",
+    "outputs/native_hourly_shade.csv": "a41f12e480f1cee0d5f4b8baf04f18cd5f9585fbf12f950efeac0a28d53507e5",
+    "data/raw/weather/era5_openmeteo_mott_haven_2019_2025.json": "7298195303496c1418e52548a6fa4de23a56d48cf71e5d4757329054de733d0a",
+    "data/raw/lidar/dsm_1m.tif": "6d4c1e41ff7ce33b2af9d41c029a75d92cd265ec817d80ca10e058e28f26a7c3",
+    "data/raw/lidar/dtm_1m.tif": "4ae83a915b9a2f229846423b531a9ac79982e9c30c04117932d3a7735a2c27a0",
+    "data/raw/nyc_opendata/52n9-sdep_planimetric_sidewalk.geojson": "0a9287e9fe5816c874d9e9a18bc0c7ece92a9a9f3b63cc4128794332b4e1a3e6",
+    "data/raw/nyc_opendata/5zhs-2jue_first20_buildings.geojson": "1fd723f77428daf25007909754402c198fda4bfb0c5a81339a60757ae30767d0"
+  },
+  "compatible_site_species_pairs": 512,
+  "sites_passing_desktop_screen": 77,
+  "published_full_plan_hours_reproduced": 12,
+  "checks": [
+    "site and taxon eligibility",
+    "count and soil budgets",
+    "new and existing diversity caps at target budget",
+    "new stem spacing",
+    "marginal and union areas agree",
+    "mapped sidewalk and held-out totals agree"
+  ]
+}
