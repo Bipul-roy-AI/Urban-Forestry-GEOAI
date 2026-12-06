@@ -96,7 +96,7 @@ An external audit and a code review found errors in the first version. All were 
 
 ## Native planting comparison
 
-The [Mott Haven native planting study](docs/Native_Pilot.md) compares the published balanced plan with a plan using named tree species documented as native to New York City. It includes a site map, per-sidewalk shade estimates and a paired heat simulation.
+The [Mott Haven native planting study](docs/Native_Pilot.md) compares the published balanced plan with a plan using named tree species documented as native to New York City. It includes a site map, per-sidewalk shade estimates and a paired heat simulation. [Download the pilot maps, GIS layers and tables](outputs/README.md).
 
 ## Try the interface
 

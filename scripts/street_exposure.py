@@ -183,6 +183,35 @@ def road_air(core):
     return readings
 
 
+def write_exposure_exports(examples, roads):
+    # Preserve the original heat-only table of addressed sites with sidewalk samples.
+    addressed = examples.loc[
+        examples.street.notna() & examples.number.notna() & examples.sidewalk_m2.gt(0)
+    ].copy()
+    addressed["number"] = addressed.number.astype(int)
+    addressed.round({"before_c": 2, "reduction_c": 2}).to_csv(
+        OUT / "mott_haven_site_heat.csv", index=False
+    )
+    for pollutant, layer in roads.items():
+        field = {"no2": "no2_ppb", "pm25": "pm25_ug_m3"}[pollutant]
+        segments = layer[
+            ["Segment_ID", "Modeled_Annual_Concentration", "Passes", "geometry"]
+        ].rename(
+            columns={
+                "Segment_ID": "segment_id",
+                "Modeled_Annual_Concentration": field,
+                "Passes": "passes",
+            }
+        )
+        segments["period_start"] = "2022-07-01"
+        segments["period_end"] = "2023-06-30"
+        segments.sort_values("segment_id").to_crs(4326).to_file(
+            OUT / f"mott_haven_{pollutant}_road_segments.geojson",
+            driver="GeoJSON",
+            index=False,
+        )
+
+
 def save_heat_grid(base, cooling, t):
     ok = np.isfinite(base)
     rr, cc = np.where(ok)
@@ -423,6 +452,7 @@ def main():
         .to_string(index=False)
     )
     roads = road_air(core)
+    write_exposure_exports(examples, roads)
     for key, layer in roads.items():
         print(
             key,
