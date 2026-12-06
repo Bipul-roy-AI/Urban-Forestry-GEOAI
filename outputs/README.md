@@ -27,6 +27,7 @@ Each road layer covers 147 segments clipped to the study boundary. Concentration
 | [Sidewalk shade comparison (PNG)](native_pilot_shade.png) | Shade map and hourly comparison for three hot afternoons |
 | [Hourly shade (CSV)](native_hourly_shade.csv) · [Shade by sidewalk (GeoJSON)](native_sidewalk_shade.geojson) | Additional shaded area under the balanced and native plans at two assumed crown sizes |
 | [Paired thermal results (CSV)](native_pilot_heat.csv) | Existing, balanced and native modeled radiant temperature across the core sidewalks on 24 June 2025 |
+| [Hourly pedestrian heat archive](../data/processed/solweig/native_comparison/README.md) | 42 hourly 1 m GeoTIFFs, scenario masks, summary rasters, previews, model settings and file checksums. Includes the existing-canopy, balanced and native scenarios. |
 
 The [project overview](../README.md) also covers the original balanced-plan maps, optimization outputs and condition-model results.
 

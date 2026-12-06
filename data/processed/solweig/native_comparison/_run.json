@@ -1,0 +1,45 @@
+{
+  "domain_bounds_utm": [
+    589932.2961696741,
+    4517773.086083099,
+    591166.375750205,
+    4518933.531250031
+  ],
+  "transform": [
+    1.0,
+    0.0,
+    589932.0,
+    0.0,
+    -1.0,
+    4518934.0
+  ],
+  "day": "2025-06-24",
+  "hours_est": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "clock": "UTC-5 (EST); add 1 h for EDT",
+  "ta_offset": -2.4,
+  "n_candidates": 98,
+  "S0_current": {
+    "added_canopy_m2": 0
+  },
+  "PLAN_balanced_K30": {
+    "added_canopy_m2": 2577
+  },
+  "PLAN_native_matched_K30": {
+    "added_canopy_m2": 2579
+  }
+}
