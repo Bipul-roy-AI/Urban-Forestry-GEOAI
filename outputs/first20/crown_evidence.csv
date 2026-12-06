@@ -1,0 +1,10 @@
+species,evidence,n_queens_in_window,n_used,cities,dbh_min_cm,dbh_max_cm,width_m,height_m,width_q25_m,width_q75_m,height_q25_m,height_q75_m,queens_TS6_width_at20_m
+Carpinus caroliniana,pilot design fallback,0,0,,,,,,,,,,
+Liquidambar styraciflua,Queens,8,7,"Queens, NY",13.50000,28.40000,6.70000,8.00000,5.55000,6.80000,7.25000,8.25000,5.58026
+Nyssa sylvatica,pilot design fallback,0,0,,,,,,,,,,
+Ostrya virginiana,pilot design fallback,0,0,,,,,,,,,,
+Quercus bicolor,pilot design fallback,0,0,,,,,,,,,,
+Quercus palustris,Queens,7,7,"Queens, NY",16.00000,24.40000,7.80000,6.50000,6.65000,8.60000,6.25000,9.50000,6.85961
+Quercus phellos,other-city transfer,4,14,"Charleston, SC | Charlotte, NC",14.50000,28.20000,6.65000,9.50000,5.75000,7.15000,8.00000,11.37500,6.02043
+Quercus rubra,Queens,5,5,"Queens, NY",13.70000,26.70000,6.40000,7.00000,5.60000,6.50000,6.50000,7.50000,6.34833
+Tilia americana,other-city transfer,0,14,"Boise, ID | Fort Collins, CO",11.40000,27.00000,5.60000,8.25000,4.45000,6.30000,7.50000,9.37500,

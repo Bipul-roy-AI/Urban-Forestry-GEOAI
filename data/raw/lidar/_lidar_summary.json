@@ -1,0 +1,32 @@
+{
+  "nodes": 990,
+  "grid": [
+    2435,
+    2361
+  ],
+  "origin_utm18n": [
+    589332,
+    4519534
+  ],
+  "class_counts": {
+    "1": 11070147,
+    "2": 4413284,
+    "9": 266836,
+    "10": 24202,
+    "17": 15303785
+  },
+  "mean_pts_per_m2": 5.4058209769117775,
+  "empty_cell_frac": 0.026722919585634806,
+  "building_frac": 0.0,
+  "canopy_gt2m_frac": 0.4265715898407298,
+  "refined": true,
+  "ndvi_filter": true,
+  "building_frac_context": 0.15064563009270251,
+  "canopy_gt2m_frac_context": 0.06388776551195113,
+  "canopy_gt2m_frac_core": 0.09539149588642216,
+  "canopy_height_p50_p95_core": [
+    12.779999732971191,
+    18.599998474121094
+  ],
+  "note": "No building class in USGS cloud; buildings from NYC footprints. Classes 1 and 17 both mix roofs and trees."
+}

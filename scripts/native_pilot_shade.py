@@ -25,7 +25,7 @@ HEIGHT = {5: 6, 6: 8, 7: 9.5, 8: 11}
 RECEPTOR_M = 1.5
 
 
-def city_layer(dataset, filename):
+def city_layer(dataset, filename, select=None):
     # Limit both sources to the same envelope used in the pilot. Use a temporary
     # file so a cancelled request cannot be mistaken for a complete download.
     path = DATA / "raw/nyc_opendata" / filename
@@ -34,20 +34,39 @@ def city_layer(dataset, filename):
         ring = (
             "-73.937 40.803,-73.918 40.803,-73.918 40.820,-73.937 40.820,-73.937 40.803"
         )
+        params = {"$where": f'intersects(the_geom,"POLYGON(({ring}))")', "$limit": 5000}
+        if select:
+            params["$select"] = select
         response = requests.get(
             f"https://data.cityofnewyork.us/resource/{dataset}.geojson",
-            params={
-                "$where": f'intersects(the_geom,"POLYGON(({ring}))")',
-                "$limit": 5000,
-            },
+            params=params,
             timeout=180,
         )
-        response.raise_for_status()
-        features = response.json()["features"]
+        if select and response.status_code in {429, 500, 502, 503, 504}:
+            rows = requests.get(
+                f"https://data.cityofnewyork.us/resource/{dataset}.json",
+                params=params,
+                timeout=180,
+            )
+            rows.raise_for_status()
+            features = []
+            for fields in rows.json():
+                properties = dict(fields)
+                geometry = properties.pop("the_geom")
+                features.append(
+                    {"type": "Feature", "geometry": geometry, "properties": properties}
+                )
+            content = json.dumps(
+                {"type": "FeatureCollection", "features": features}
+            ).encode()
+        else:
+            response.raise_for_status()
+            features = response.json()["features"]
+            content = response.content
         if not 0 < len(features) < 5000:
             raise ValueError(f"{dataset}: empty or possibly truncated download")
         tmp = path.with_suffix(".tmp")
-        tmp.write_bytes(response.content)
+        tmp.write_bytes(content)
         tmp.replace(path)
     return gpd.read_file(path).to_crs(32618)
 
