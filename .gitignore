@@ -18,7 +18,13 @@ data/raw/lidar/*
 !data/raw/lidar/dtm_1m.tif
 !data/raw/lidar/density_1m.tif
 !data/raw/lidar/class_only/
-data/raw/naip/
+!data/raw/lidar/_lidar_summary.json
+!data/raw/lidar/bldg_1m.tif
+!data/raw/lidar/chm_1m.tif
+!data/raw/lidar/canopy_mask_1m.tif
+!data/raw/lidar/ndvi_naip_1m.tif.parts/
+data/raw/naip/*
+!data/raw/naip/naip_2023_context.tif.parts/
 data/raw/sentinel2/
 data/raw/landsat_lst/
 data/raw/ecostress/
@@ -26,8 +32,9 @@ data/raw/bronx/
 data/raw/nyc_opendata/
 data/species/raw/RDS-2016-0005.zip
 
-# Large model rasters (re-create with scripts/solweig_scenarios.py)
-data/processed/solweig/
+# Retain model caches locally and publish the native-pilot scenario exports.
+data/processed/solweig/*
+!data/processed/solweig/native_comparison/
 
 # OS / editor
 .DS_Store
