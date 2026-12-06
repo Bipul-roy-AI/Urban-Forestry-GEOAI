@@ -29,7 +29,31 @@ from scipy import ndimage
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data/raw/lidar"; OUT.mkdir(parents=True, exist_ok=True)
 CACHE = OUT / "_ept_cache"; CACHE.mkdir(exist_ok=True)
-EPT = "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity"
+EPT_ENDPOINTS = (
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity",
+    "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/NY_NewYorkCity",
+    "https://s3.us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity",
+    "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity",
+)
+
+
+def ept_object(key):
+    for attempt in range(2 * len(EPT_ENDPOINTS)):
+        endpoint = EPT_ENDPOINTS[attempt % len(EPT_ENDPOINTS)]
+        try:
+            response = requests.get(f"{endpoint}/{key}", timeout=(20, 90))
+            response.raise_for_status()
+            if key.endswith(".json"):
+                return response.json()
+            if not response.content.startswith(b"LASF"):
+                raise ValueError(f"{key}: incomplete LAS response")
+            return response.content
+        except (requests.RequestException, ValueError):
+            if attempt == 2 * len(EPT_ENDPOINTS) - 1:
+                raise
+            if attempt >= len(EPT_ENDPOINTS) - 1:
+                time.sleep(1)
+
 
 ctx = gpd.read_file(ROOT / "data/aoi/area_a_context.geojson")
 utm = ctx.to_crs(32618).total_bounds
@@ -39,7 +63,7 @@ W, H = x1 - x0, y1 - y0
 # AOI bbox in 3857 for node selection (pad 50 m)
 mb = ctx.to_crs(3857).total_bounds + np.array([-70, -70, 70, 70])
 
-meta = requests.get(f"{EPT}/ept.json", timeout=60).json()
+meta = ept_object("ept.json")
 B = meta["bounds"]  # cube: xmin,ymin,zmin,xmax,ymax,zmax
 
 
@@ -55,7 +79,7 @@ def hits(key):
 
 
 def walk(hier_key, out):
-    h = requests.get(f"{EPT}/ept-hierarchy/{hier_key}.json", timeout=60).json()
+    h = ept_object(f"ept-hierarchy/{hier_key}.json")
     for k, n in h.items():
         if not hits(k):
             continue
@@ -73,18 +97,10 @@ print("nodes intersecting AOI:", len(keys))
 def fetch(k):
     f = CACHE / f"{k}.laz"
     if not f.exists():
-        for attempt in range(4):
-            try:
-                r = requests.get(f"{EPT}/ept-data/{k}.laz", timeout=(20, 90))
-                r.raise_for_status()
-                tmp = f.with_suffix(".part")
-                tmp.write_bytes(r.content)
-                tmp.replace(f)
-                break
-            except requests.RequestException:
-                if attempt == 3:
-                    raise
-                time.sleep(2 ** attempt)
+        data = ept_object(f"ept-data/{k}.laz")
+        tmp = f.with_suffix(".part")
+        tmp.write_bytes(data)
+        tmp.replace(f)
     return f
 
 

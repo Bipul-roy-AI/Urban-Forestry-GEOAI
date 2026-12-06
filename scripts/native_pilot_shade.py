@@ -25,7 +25,7 @@ HEIGHT = {5: 6, 6: 8, 7: 9.5, 8: 11}
 RECEPTOR_M = 1.5
 
 
-def city_layer(dataset, filename):
+def city_layer(dataset, filename, select=None):
     # Limit both sources to the same envelope used in the pilot. Use a temporary
     # file so a cancelled request cannot be mistaken for a complete download.
     path = DATA / "raw/nyc_opendata" / filename
@@ -34,12 +34,12 @@ def city_layer(dataset, filename):
         ring = (
             "-73.937 40.803,-73.918 40.803,-73.918 40.820,-73.937 40.820,-73.937 40.803"
         )
+        params = {"$where": f'intersects(the_geom,"POLYGON(({ring}))")', "$limit": 5000}
+        if select:
+            params["$select"] = select
         response = requests.get(
             f"https://data.cityofnewyork.us/resource/{dataset}.geojson",
-            params={
-                "$where": f'intersects(the_geom,"POLYGON(({ring}))")',
-                "$limit": 5000,
-            },
+            params=params,
             timeout=180,
         )
         response.raise_for_status()
