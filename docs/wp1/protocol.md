@@ -1,0 +1,79 @@
+# WP1 protocol: make the existing results defensible
+
+**Status: DRAFT.** Waiting for the owner's choices on D1–D5. When they are filled in, commit this file on branch `wp1/defensible-results` and tag the commit `wp1-protocol-v1` **before** computing any WP1 outcome. After the tag, changes go in `protocol-addendum-N.md`, never in this file.
+
+## Question
+
+When we use the newest available city surface, score across the whole leaf-on season, and judge plans on outcomes they did not optimise, do the published conclusions still hold? Those conclusions are:
+
+- (a) shade-first beats heat-first in the first-20 study;
+- (b) the native plan performs close to the balanced plan.
+
+## Units and fixed inputs
+
+- Study area: Mott Haven core (`data/aoi/area_a_core.geojson`), unchanged.
+- Candidate sites, species pools, crown evidence and selection rules: as published in `docs/first20/protocol.md` and `docs/Native_Pilot.md`. The only changes are the ones listed below.
+- Shade model: `first20_shadows.SidewalkShadows`. Direct beam, receptor at 1.5 m, opaque crowns with a clear trunk to 45% of height. Unchanged.
+
+## Changes being tested
+
+1. **Surface.** **DECISION D1:** which LiDAR is the main surface.
+   - Recommended: the 2017 city LiDAR as main, with 2014 kept as a sensitivity run.
+   - Alternative: a newer USGS collection, if one covers the Bronx.
+2. **Season grid.** **DECISION D4:**
+   - Recommended: the 15th of May, Jun, Jul, Aug and Sep 2025, every hour 08:00–19:00 EDT. That is 60 sun positions. Skip any position with sun elevation below 10°.
+   - Sensitivity: every 7th day over the same window.
+3. **Cohort diversity cap on new plantings.** **DECISION D5.** The existing-plus-new 10-20-30 check stays as well.
+   - Option (a): 10/20/30 on the new cohort alone. This is probably infeasible with 9 eligible native species. Report feasibility first.
+   - Option (b), recommended: at most 20% of new trees per species, 30% per genus, 40% per family.
+   - Option (c): the owner sets other values.
+4. **Plans are re-selected once**, by the published rules, under the D1 surface, the D4 grid and the D5 cap. This is a pre-specified re-selection, so rule 1 allows it. No later tuning.
+
+## Outcomes (all reported for every plan and every baseline)
+
+| ID | Outcome | Unit |
+| --- | --- | --- |
+| O1 | Season-mean added shaded sidewalk | m² |
+| O2 | Season-mean added shade on **hot** sidewalk: baseline afternoon Tmrt ≥ 60 °C, recomputed by SOLWEIG on the D1 surface for 24 Jun 2025 | m² |
+| O3 | Season-mean exposure-weighted added shade. **DECISION D3:** weight definition (below) | weighted m² |
+| O4 | Afternoon (13–16 h) mean added shade, the original metric, kept for comparison | m² |
+| O5 | Cohort diversity: largest species, genus and family shares of new trees | % |
+
+**DECISION D2: primary outcome.** Recommended: **O2**, because it is closest to the project goal (reducing pedestrian heat) and neither strategy optimised it directly. O1, O3, O4 and O5 are secondary.
+
+**DECISION D3: exposure weight.** Recommended: each sidewalk pixel gets weight 1, plus 1 for each of these within 50 m:
+
+- a bus stop shelter (`t4f2-8md7`);
+- a school (the dataset ID must be found and added to the manifest first);
+- a PLUTO lot with land use 04 or 05 (mixed residential and commercial, or commercial and office).
+
+The maximum weight is 4. This is a proxy for footfall, not a measurement.
+
+## Comparisons
+
+- Shade-first vs heat-first (first-20), and native vs balanced (native pilot), on O1–O5.
+- Each plan against four baselines with the same number of trees and the same feasibility constraints:
+  1. **Random feasible:** 1,000 draws, seed 2026. Report each plan's percentile.
+  2. **Biggest crown that fits.**
+  3. **Hottest site first:** highest baseline afternoon Tmrt.
+  4. **Most added shade per tree on O2, greedy.** This is an upper reference, not a fair competitor, because it optimises O2.
+- Every comparison runs on both surfaces (D1 main, 2014 sensitivity) and at design size and at 75% of design crown size.
+
+## What counts as "conclusion holds"
+
+- **(a) holds** if shade-first ≥ heat-first on O2 in at least 80% of sun positions, on the main surface at both crown sizes.
+- **(b) holds** if the native plan reaches at least 90% of the balanced plan's O2 on the main surface.
+- Report the outcome either way. A conclusion that does not hold is a result, not a failure.
+
+## Data checks that must pass before outcomes are computed
+
+1. **Vertical datum.** On road pixels that are open in both years, median |DTM 2017 − DTM 2014| < 0.15 m. If it fails, find the datum offset, apply it, and document it.
+2. **Buildings.** For footprints with `construction_year` < 2014, median |height 2017 − height 2014| < 0.5 m.
+3. **Canopy.** Report the IoU of the 2017 LiDAR canopy mask with the land-cover 2017 tree class (`he6d-2qns`) inside the core. Do not set a pass value: report it and describe the leaf-off effect.
+4. **Reproduction.** The 2014-surface run reproduces every published first-20 hourly value (the `first20_seasonal.py` check) before anything new is computed.
+
+## Not allowed
+
+- Changing D1–D5, the outcomes or the pass rules after the tag.
+- Dropping sun positions, plans or baselines after seeing results.
+- Overwriting published outputs. All WP1 results go under `outputs/wp1/`.

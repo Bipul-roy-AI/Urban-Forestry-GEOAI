@@ -2,6 +2,8 @@
 
 **Date:** 7 December 2026 · **Branch:** `review/methods-audit-2026-12` · **Scope:** everything on `main` up to commit `07524ef`, plus the ChatGPT working session of 6 December 2026.
 
+**Starting the work?** Read [AGENTS.md](../AGENTS.md) first, then [Data_Manifest.md](Data_Manifest.md) and the current task file, [wp1/TASKS.md](wp1/TASKS.md).
+
 This document has two readers. The project owner should read Parts A and B. A model or assistant continuing the work should read all of it and follow Part D. Every work package in Part C has an aim, a method, data, a pass condition and known traps. Do the packages in order unless the owner says otherwise.
 
 ---
