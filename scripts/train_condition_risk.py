@@ -13,6 +13,9 @@ FEATURES: species & genus, species-KB traits, planting-space attributes, PLUTO l
   building/curb, nearest building height, Landsat summer LST, Sentinel-2 NDVI (offset-corrected, deduplicated),
   heat vulnerability, and record age in years (set to 5 when scoring, as a reference value only).
 VALIDATION: 5-fold spatial GroupKFold on 1 km blocks; nested models; within-record-year AUC.
+REVIEW (Dec 2026): NDVI is sampled from a 2019-2026 composite at the tree's own pixel, i.e. after the
+  recorded outcome. Two ablations (without own-pixel NDVI; without any NDVI) are now in SETS. Until they
+  are run, the site-feature lift in within-cohort AUC is unconfirmed.
   Calibration is TESTED, not used: for each outer fold an isotonic calibrator is fitted on inner out-of-fold
   predictions from the training blocks and applied to the untouched outer test blocks. It made the Brier score
   worse, so outputs carry the raw score (`p_poor`), to be read as a relative ranking only.
@@ -145,7 +148,13 @@ params = dict(objective="binary", learning_rate=0.05, num_leaves=31, min_data_in
 cohort = d.createddate.dt.year.values
 SETS = {"exposure_only": ["exposure_yr"],
         "exposure+species": ["exposure_yr", "sp", "genus"] + TRAIT_COLS,
-        "full": list(X.columns)}
+        "full": list(X.columns),
+        # Review (Dec 2026): `ndvi_pt` is a 2019-2026 Sentinel-2 summer median sampled at the tree's own
+        # 10 m pixel, so a dead, stumped or removed tree lowers its own predictor (post-outcome / target
+        # leakage). `ndvi_100m` mixes the same pixel into a wider mean. These ablations measure how much of
+        # the site-feature lift survives without them. Report them beside "full" before citing that lift.
+        "full_without_own_pixel_ndvi": [c for c in X.columns if c != "ndvi_pt"],
+        "full_without_any_ndvi": [c for c in X.columns if c not in ("ndvi_pt", "ndvi_100m")]}
 from sklearn.isotonic import IsotonicRegression
 
 

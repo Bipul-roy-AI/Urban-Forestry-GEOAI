@@ -1,5 +1,7 @@
 # The first 20 native street trees in Mott Haven
 
+> **Review note (7 Dec 2026).** The "reserved" date, 23 June 2024, is not an independent test. At 13:00–16:00 EDT its sun positions are within 0.12° of azimuth and 0.02° of elevation of 24 June 2025, one of the two selection dates, so it reuses the training geometry. Shade-first is also scored on the quantity it maximises. Re-scoring the two fixed plans at 50 sun positions (15 May–15 Sep 2025, 09:00–18:00 EDT) gives **386.9 vs 253.3 m²** (difference 133.7 m², shade-first ahead in 48 of 50 hours). On sidewalk whose baseline Tmrt was ≥ 60 °C it is **345.8 vs 252.9 m²**. The direction holds; the published 206.5 m² gap is about 35% larger than the season-wide gap. See [the seasonal check](../review/README.md) and [the review](../../docs/Review_and_Roadmap.md#a1).
+
 [Open the shade-first shortlist in the map](priority20.geojson) · [Compare all 97 candidate sites](site_screen_and_rank.csv) · [Read the pre-analysis protocol](../../docs/first20/protocol.md)
 
 At the same budget of 20 trees and five expanded-soil installations, the shade-first plan produced a mean **523.0 m² of additional shaded sidewalk** over the four hours on 23 June 2024. The heat-first plan produced **316.5 m²**. The paired difference was **206.5 m²** (65.2% relative to the heat-first result). The shade-first advantage occurred at all four hours, from 188 to 229 m². This total counts pixels on the city sidewalks across the study core. It does not sum areas across hours.

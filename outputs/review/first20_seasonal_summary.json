@@ -1,0 +1,93 @@
+{
+  "purpose": "Fixed first-20 plans re-scored over the leaf-on season (review, Dec 2026)",
+  "published_hours_reproduced": 12,
+  "heldout_vs_training_sun_gap": {
+    "max_abs_azimuth_deg": 0.12375119601199458,
+    "max_abs_elevation_deg": 0.019697379625739586
+  },
+  "sun_positions": 50,
+  "rays_truncated_at_grid_edge": 0,
+  "sidewalk_pixels": 64274,
+  "sidewalk_pixels_with_tmrt": 64274,
+  "hot_sidewalk_pixels_tmrt_ge_60C": 34505,
+  "results": {
+    "scale_1.0": {
+      "added_shade_m2": {
+        "shade_first_mean": 386.9,
+        "heat_first_mean": 253.3,
+        "mean_difference": 133.7,
+        "hours_shade_first_ahead": 48,
+        "hours_heat_first_ahead": 2,
+        "hours_tied": 0
+      },
+      "added_shade_hot_sidewalk_m2": {
+        "shade_first_mean": 345.8,
+        "heat_first_mean": 252.9,
+        "mean_difference": 92.9,
+        "hours_shade_first_ahead": 46,
+        "hours_heat_first_ahead": 4,
+        "hours_tied": 0
+      }
+    },
+    "scale_0.75": {
+      "added_shade_m2": {
+        "shade_first_mean": 284.1,
+        "heat_first_mean": 182.5,
+        "mean_difference": 101.6,
+        "hours_shade_first_ahead": 48,
+        "hours_heat_first_ahead": 2,
+        "hours_tied": 0
+      },
+      "added_shade_hot_sidewalk_m2": {
+        "shade_first_mean": 252.8,
+        "heat_first_mean": 182.5,
+        "mean_difference": 70.3,
+        "hours_shade_first_ahead": 48,
+        "hours_heat_first_ahead": 2,
+        "hours_tied": 0
+      }
+    }
+  },
+  "design_size_monthly_mean": {
+    "5-heat_first": {
+      "added_shade_m2": 262.5,
+      "added_shade_hot_sidewalk_m2": 262.3
+    },
+    "5-shade_first": {
+      "added_shade_m2": 399.1,
+      "added_shade_hot_sidewalk_m2": 357.6
+    },
+    "6-heat_first": {
+      "added_shade_m2": 262.3,
+      "added_shade_hot_sidewalk_m2": 262.2
+    },
+    "6-shade_first": {
+      "added_shade_m2": 405.1,
+      "added_shade_hot_sidewalk_m2": 361.6
+    },
+    "7-heat_first": {
+      "added_shade_m2": 260.4,
+      "added_shade_hot_sidewalk_m2": 260.3
+    },
+    "7-shade_first": {
+      "added_shade_m2": 399.1,
+      "added_shade_hot_sidewalk_m2": 356.8
+    },
+    "8-heat_first": {
+      "added_shade_m2": 251.3,
+      "added_shade_hot_sidewalk_m2": 251.1
+    },
+    "8-shade_first": {
+      "added_shade_m2": 385.5,
+      "added_shade_hot_sidewalk_m2": 345.2
+    },
+    "9-heat_first": {
+      "added_shade_m2": 229.9,
+      "added_shade_hot_sidewalk_m2": 228.6
+    },
+    "9-shade_first": {
+      "added_shade_m2": 345.9,
+      "added_shade_hot_sidewalk_m2": 308.0
+    }
+  }
+}

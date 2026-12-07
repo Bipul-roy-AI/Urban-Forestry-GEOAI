@@ -1,5 +1,7 @@
 # Native street trees in Mott Haven
 
+> **Review note (7 Dec 2026).** The diversity rule was applied to retained and new trees together. The new cohort of 97 is 44% American hornbeam (43 trees). It is 56% Betulaceae (43 hornbeam and 11 hophornbeam). A single pest or drought event could remove most of the new cohort. Future plans should also cap the new cohort itself (for example ≤ 10% species, ≤ 20% genus, ≤ 30% family of new plantings). The LiDAR is the 2014 USGS Post-Sandy flight (see Geometry dates). See [the review](Review_and_Roadmap.md#a4).
+
 We asked whether a plan limited to tree species documented as native to New York City can retain the pedestrian shade of the published balanced plan. The decision area is the 0.478 km² Third Avenue–Graham Triangle core. The comparison uses the same planting locations and the same expanded-soil sites. It evaluates substitution of species at existing candidate locations.
 
 ## What changed on the sidewalks

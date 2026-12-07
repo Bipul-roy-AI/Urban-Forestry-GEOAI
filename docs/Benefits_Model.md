@@ -25,7 +25,7 @@
 |---|---|
 | Engine | `solweig` 0.1.0b103 by UMEP-dev: an experimental Rust/Python port, parity-tested against reference UMEP. [Lindberg, Holmer & Thorsson (2008), SOLWEIG](https://doi.org/10.1007/s00484-008-0162-7) · [Lindberg et al. (2018), UMEP](https://doi.org/10.1016/j.envsoft.2017.09.020) · [Software release](https://pypi.org/project/solweig/0.1.0b103/) |
 | Domain | Area A core + 150 m buffer, 1 m grid (1,234 × 1,160 px) |
-| Surfaces | DSM = ground + buildings (LiDAR 2017; NYC footprints); CDSM = refined canopy height; DEM = DTM |
+| Surfaces | DSM = ground + buildings (USGS EPT `NY_NewYorkCity` LiDAR (point times and NOAA metadata match the USGS CMGP Post-Sandy NYC flights of Mar–Apr 2014; earlier labelled "2017"; the dating evidence is in the 2026-12 review); NYC footprints); CDSM = refined canopy height; DEM = DTM |
 | Ground materials | 58% paved, 29% buildings, 12% grass, 1% water. From NAIP imagery and footprints. Sidewalk concrete is approximated as asphalt |
 | Weather | **24 Jun 2025**, hottest clear summer day of 2019–2025 in ERA5 (Open-Meteo archive). Air temperature shifted −2.4 °C so the peak (37.8 °C) equals the mean of observed maxima at Central Park (99 °F) and LaGuardia (101 °F) |
 | Afternoon window | 13:00–17:00 EDT (four hourly intervals) |
@@ -67,7 +67,7 @@ The optimiser uses an additive per-site estimate to search. Shortlisted plans ar
 
 - **One hot day, assumed crown sizes.** There is no growth model yet; the USFS Urban Tree Database file still has to be acquired.
 - **Tmrt is not air temperature.** SOLWEIG models radiation; it does not model cooling of the air by evapotranspiration.
-- **Geometry dates differ:** LiDAR 2017, imagery 2022–23, city records 2026.
+- **Geometry dates differ:** LiDAR 2014 (earlier mislabelled 2017), imagery 2022–23, city records 2026. Trees planted or removed and buildings built since 2014 are not in the baseline.
 - **Road pavement under tree crowns** outside sidewalk polygons can still be labelled grass.
 - **Shadow reach is capped at 150 m** (machine memory limit).
 - **No field validation.** Tmrt needs globe-thermometer or radiation measurements; air-temperature loggers alone cannot validate it.

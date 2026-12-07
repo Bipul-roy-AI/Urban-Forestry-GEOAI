@@ -92,7 +92,7 @@ All rasters are in EPSG:32618 (UTM 18N) and cover the 4.26 km² context area.
 
 | Product | File(s) | Details |
 |---|---|---|
-| **LiDAR 2017** (USGS 3DEP EPT `NY_NewYorkCity`, public AWS) | `lidar/dsm_1m.tif`, `dtm_1m.tif`, `chm_1m.tif`, `bldg_1m.tif`, `canopy_mask_1m.tif`, `density_1m.tif` | 990 octree nodes, 229 MB of LAZ, **5.4 pts/m²**, 2.7% empty 1 m cells |
+| **LiDAR, flown Mar–Apr 2014** (USGS EPT `NY_NewYorkCity`, public AWS; earlier labelled "2017"; dating evidence in [Review](Review_and_Roadmap.md#a2)) | `lidar/dsm_1m.tif`, `dtm_1m.tif`, `chm_1m.tif`, `bldg_1m.tif`, `canopy_mask_1m.tif`, `density_1m.tif` | 990 octree nodes, 229 MB of LAZ, **5.4 pts/m²**, 2.7% empty 1 m cells |
 | **NAIP** (4-band, 0.6 m) | `naip/naip_2023_context.tif`, `lidar/ndvi_naip_1m.tif` | Mosaic: 2023-08-20 (15%) + 2022-07-19 (85%), both leaf-on. 100% coverage |
 | **Landsat 8/9 LST** (°C, cloud-masked, 30 m) | `landsat_lst/*.tif`, `landsat_lst_scenes.csv` | 77 summer scenes 2019–2026 (46 L8, 31 L9). Scenes >80% clear over context: 6, 3, 5, 6, 6, 10, 11, 12 per year |
 | **Sentinel-2 L2A** (B02, B03, B04, B08, B11, SCL; 10 m) | `sentinel2/*.tif`, `sentinel2_scenes.csv` | **105 summer scenes 2019–2026, complete.** Scenes >80% clear over context: 11, 14, 7, 12, 14, 7, 12, 17 per year |
@@ -106,7 +106,7 @@ All rasters are in EPSG:32618 (UTM 18N) and cover the 4.26 km² context area.
 
 The refined result: **canopy >2 m covers 9.5% of the core area and 6.1% of the context area** (the context includes the Harlem River and highways). Median canopy height in the core is **12.8 m**, 95th percentile **18.6 m**.
 
-Caveat: the three sources have different dates (LiDAR 2017, NAIP 2022–23, footprints 2026). Validate the canopy against the city's 2017 6-inch land cover tree class before modelling.
+Caveat: the three sources have different dates (LiDAR 2014, NAIP 2022–23, footprints 2026). Validate the canopy against the city's 2017 6-inch land cover tree class before modelling.
 
 ## 7. Next data steps (no account needed)
 

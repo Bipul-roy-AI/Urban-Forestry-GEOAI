@@ -54,7 +54,7 @@ Area C still needs confirming against NYC Parks land and the Staten Island Blueb
 | Data | Use |
 |---|---|
 | **NYC 2024 orthophoto (~15 cm)** | Map pits, paving, crowns; check current conditions |
-| **NYC 2017 LiDAR** (check for any newer city or USGS 3DEP collection) | DSM/DEM → building heights, canopy height model, **sun-hours and sky-view factor at 1 m** |
+| **NYC LiDAR** (the pilot used USGS EPT `NY_NewYorkCity`, which is the 2014 Post-Sandy flight, not the city's 2017 capture; prefer the 2017 city LiDAR or a newer 3DEP collection) | DSM/DEM → building heights, canopy height model, **sun-hours and sky-view factor at 1 m** |
 | **NYC high-resolution land cover** (6-inch class) | Impervious / tree / grass / soil fractions per site |
 | **NAIP** (60 cm, 4-band with NIR) | NDVI at sub-metre scale if the city ortho lacks NIR |
 

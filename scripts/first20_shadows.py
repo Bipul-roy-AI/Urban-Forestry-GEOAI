@@ -16,7 +16,13 @@ from rasterio.transform import rowcol
 
 
 class SidewalkShadows:
-    def __init__(self):
+    def __init__(self, times=None):
+        """Default times reproduce the published first-20 study and are checked
+        against its archived baseline. Pass `times` (tz-aware) for other sun
+        positions, e.g. the seasonal review in first20_seasonal.py. Rays that
+        would leave the terrain grid are then truncated at its edge and the
+        number of truncated times is stored in `self.truncated`."""
+        custom = times is not None
         folder = DATA / "raw/lidar"
         with rasterio.open(folder / "dtm_1m.tif") as ds:
             self.t = ds.transform
@@ -60,14 +66,19 @@ class SidewalkShadows:
         self.n = len(z)
         self.index = np.full(dsm.shape, -1, dtype=np.int32)
         self.index[rr, cc] = np.arange(self.n)
-        self.times = pd.DatetimeIndex(
-            [
-                day + pd.Timedelta(hours=h)
-                for day in hot_days()
-                for h in (13, 14, 15, 16)
-            ]
+        self.times = (
+            pd.DatetimeIndex(times)
+            if custom
+            else pd.DatetimeIndex(
+                [
+                    day + pd.Timedelta(hours=h)
+                    for day in hot_days()
+                    for h in (13, 14, 15, 16)
+                ]
+            )
         )
         self.train = self.times.year != 2024
+        self.truncated = 0
         self.rays = []
         self.baseline = []
         convergence = Proj("epsg:32618").get_factors(LON, LAT).meridian_convergence
@@ -80,6 +91,15 @@ class SidewalkShadows:
             az = np.deg2rad(sun.azimuth - convergence)
             slope = np.tan(np.deg2rad(sun.apparent_elevation))
             dist = int(np.ceil((dsm.max() - z.min()) / slope)) + 2
+            room = min(
+                rr.min(),
+                cc.min(),
+                dsm.shape[0] - 1 - rr.max(),
+                dsm.shape[1] - 1 - cc.max(),
+            )
+            if custom and dist > room:
+                dist = room
+                self.truncated += 1
             steps = np.arange(0, dist + 0.5, 0.5)
             dy = -np.rint(steps * np.cos(az)).astype(int)
             dx = np.rint(steps * np.sin(az)).astype(int)
@@ -97,8 +117,10 @@ class SidewalkShadows:
             blocked = np.zeros(self.n, bool)
             for y, x, h in zip(dy, dx, rise):
                 blocked |= dsm[rr + y, cc + x] >= z + h
-            old = historical.loc[t.isoformat()]
-            if self.n != old.sidewalk_m2 or blocked.sum() != old.existing_shade_m2:
+            old = None if custom else historical.loc[t.isoformat()]
+            if old is not None and (
+                self.n != old.sidewalk_m2 or blocked.sum() != old.existing_shade_m2
+            ):
                 raise ValueError(
                     f"Historical domain or baseline shade differs at {t}: {self.n}, {blocked.sum()} vs {old.sidewalk_m2}, {old.existing_shade_m2}"
                 )

@@ -1,5 +1,7 @@
 # Recorded-Condition Risk Model (Module 3)
 
+> **Review note (7 Dec 2026).** `ndvi_pt` is a 2019–2026 Sentinel-2 summer median sampled at the tree's own 10 m pixel. That composite postdates most recorded outcomes, and a dead, stumped or removed tree lowers it. This is likely target leakage. NDVI is the third most important feature (5.9% of gain) and has the largest site-effect contribution reported below. The within-cohort lift from 0.553 to 0.648 is therefore **unconfirmed** until the two ablations now in `train_condition_risk.py` (`full_without_own_pixel_ndvi`, `full_without_any_ndvi`) are run. Use only NDVI from before each record's creation date in the next version. See [the review](Review_and_Roadmap.md#a3).
+
 **Revised:** 16 Nov 2026, after an external audit. This replaces the earlier "survival model" write-up.
 **Scripts:** `download_bronx_training.py`, `bronx_composites.py`, `train_condition_risk.py`
 **Model file:** `models/condition_risk_lgbm.txt` (LightGBM)
