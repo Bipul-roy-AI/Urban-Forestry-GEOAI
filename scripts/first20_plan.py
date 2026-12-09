@@ -18,12 +18,18 @@ SPACING = 6.096
 EVIDENCE = {"Queens": 0, "other-city transfer": 1, "pilot design fallback": 2}
 
 
-def inputs():
+def inputs(heat=None):
+    """`heat` (WP1) is None for the published baseline heat, or a table with
+    ps_id, before_c, sidewalk_m2 from another surface's Tmrt run."""
     inv = pd.read_csv(DATA / "processed/sites_area_a.csv")
     plan = pd.read_csv(DATA / "processed/optimiser/plan_native_matched_K30.csv").query(
         'action=="plant"'
     )
     exposure = pd.read_csv(ROOT / "outputs/mott_haven_site_exposure.csv")
+    if heat is not None:
+        exposure = exposure.drop(columns=["before_c", "sidewalk_m2"]).merge(
+            heat[["ps_id", "before_c", "sidewalk_m2"]], on="ps_id", validate="one_to_one"
+        )
     sites = (
         inv.merge(
             plan[

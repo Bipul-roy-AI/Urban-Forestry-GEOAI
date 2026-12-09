@@ -27,6 +27,7 @@ import pandas as pd
 from first20_plan import SPACING, TARGET, cohort_limits, inputs, select
 from first20_shadows import SidewalkShadows
 from pvlib.solarposition import get_solarposition
+from wp1_common import site_heat
 from wp1_cover_cache import CoverCache
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -65,11 +66,23 @@ def shares(chosen, options):
     return out
 
 
-def main(surface_dir, surface, sensitivity, out_root):
+def main(surface_dir, surface, sensitivity, out_root, tmrt=None):
     times, skipped = season_grid(sensitivity)
     model = SidewalkShadows(times=times, lidar_dir=surface_dir)
     cache = CoverCache(model, surface)
-    sites, options, limits = inputs()
+    heat = None
+    if tmrt is not None:
+        # Baseline heat per site on this surface, by the published 10 m rule.
+        candidates = pd.read_csv(
+            ROOT / "data/processed/optimiser/plan_native_matched_K30.csv"
+        ).query('action=="plant"')[["ps_id"]]
+        xy = candidates.merge(
+            pd.read_csv(ROOT / "data/processed/sites_area_a.csv")[["ps_id", "x", "y"]],
+            on="ps_id",
+            validate="one_to_one",
+        )
+        heat = site_heat(model, tmrt, xy)
+    sites, options, limits = inputs(heat)
     cohort = cohort_limits(CAP)
     train = np.repeat(model.train, model.n)
     footprints = []
@@ -89,6 +102,8 @@ def main(surface_dir, surface, sensitivity, out_root):
         f"- Cohort cap D5: at most {cohort['species']} per species, {cohort['genus']} per genus, {cohort['family']} per family of {TARGET} new trees",
         f"- Candidate site-species pairs: {len(options)}; sidewalk pixels: {model.n}",
         f"- Cache: {cache.misses} traced, {cache.hits} reused",
+        "- Baseline site heat: "
+        + (f"recomputed from {Path(tmrt).name} (10 m rule)" if tmrt else "published 2014 values"),
         "",
     ]
     failed = False
@@ -139,6 +154,11 @@ if __name__ == "__main__":
     ap.add_argument("--surface-dir", required=True)
     ap.add_argument("--surface", required=True, help="label, e.g. 2017 or 2014")
     ap.add_argument("--sensitivity-grid", action="store_true")
+    ap.add_argument(
+        "--tmrt",
+        default=None,
+        help="baseline Tmrt GeoTIFF on this surface (T4); omit to use the published site heat",
+    )
     ap.add_argument("--out-root", default=str(ROOT / "outputs/wp1/plans"))
     a = ap.parse_args()
-    sys.exit(main(a.surface_dir, a.surface, a.sensitivity_grid, a.out_root))
+    sys.exit(main(a.surface_dir, a.surface, a.sensitivity_grid, a.out_root, a.tmrt))
