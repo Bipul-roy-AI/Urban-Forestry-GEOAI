@@ -23,12 +23,13 @@ Run the "First session checklist" in `AGENTS.md`.
 
 New script: `scripts/download_lidar_2017.py`. Model it on `download_lidar.py`, which reads LAZ with `laspy` and grids without PDAL.
 
+0. **Read first** `docs/Data_and_Literature_Update_2026-12.md`, section 1.2. It says NOAA's data plan describes the point cloud as 1,894 LAZ files in NAD83(2011) NY Long Island State Plane, US feet, with NAVD88 feet heights. It also lists a possible cheaper route through the NYS DSM image service. None of this was checked against the files themselves.
 1. Get the tile index: the NYS layer "NYC - Topobathymetric 2017" on `elevation.its.ny.gov`, or the point-cloud bulk-download link listed on NOAA InPort 64728 (only the DEM's Data Access Viewer ID, 9307, has been checked). Select tiles that intersect `data/aoi/area_a_context.geojson` (the same box `download_lidar.py` uses) plus a 70 m buffer. Print the tile count and total size. **If it is above 5 GB, stop and ask.**
 2. Download into `data/raw/lidar2017/laz/` (git-ignored; add it to `.gitignore`). Record each file's URL and SHA-256 in `data/raw/lidar2017/_tiles.csv`. That CSV *is* committed.
 3. For each tile, read the CRS and units from the LAS header and print them. Convert to EPSG:32618 in metres. If the source is in US survey feet, convert both horizontal and vertical units.
 4. Grid to the **same 1 m grid** as `data/raw/lidar/dtm_1m.tif` (same transform and shape) so every downstream script works unchanged. Write `dsm_1m.tif`, `dtm_1m.tif` and `density_1m.tif` to `data/raw/lidar2017/`.
 5. Run the `refine_lidar.py` logic with a `--src data/raw/lidar2017` argument (add it; the default stays the 2014 folder). This writes `bldg_1m.tif`, `chm_1m.tif` and `canopy_mask_1m.tif` for 2017.
-6. Run protocol data checks 1–3. Write `outputs/wp1/lidar2017_checks.json` and a short `outputs/wp1/lidar2017_checks.md` with a difference map figure.
+6. Run protocol data checks 1–3 and 5 (check 5 is the report-only TNC 2021 canopy cross-check; it needs the 2.0 GB `Trees_Centroids_Crown_Objects_2021.gdb.zip`, so ask first if the 5 GB budget is at risk). Write `outputs/wp1/lidar2017_checks.json` and a short `outputs/wp1/lidar2017_checks.md` with a difference map figure.
 
 **Done when:** checks 1 and 2 pass (or a documented offset makes them pass), and check 3 is reported.
 **Traps:** NOAA's copy may have a different vertical datum from the original. Bathymetric classes and water points must be excluded. Leaf-off crowns look thinner than in summer.

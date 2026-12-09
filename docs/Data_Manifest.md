@@ -2,7 +2,7 @@
 
 Every dataset the project uses or plans to use, with its exact identifier. NYC Open Data IDs open at `https://data.cityofnewyork.us/d/<id>`, and the API is `https://data.cityofnewyork.us/resource/<id>.json`. "In git" means a copy is committed. Otherwise, run the script listed.
 
-Checked 7 Dec 2026. Before a long download, re-check that the ID still resolves. NYC Open Data sometimes republishes a dataset under a new ID.
+Checked 7 Dec 2026; section B extended 10 Dec 2026 from search-result pages only (see `docs/Data_and_Literature_Update_2026-12.md`). Before a long download, re-check that the ID still resolves. NYC Open Data sometimes republishes a dataset under a new ID.
 
 ## A. Already used by the pipeline
 
@@ -50,6 +50,10 @@ Checked 7 Dec 2026. Before a long download, re-check that the ID still resolves.
 | Dataset | Why | Where (verified 7 Dec 2026) | Notes and traps |
 | --- | --- | --- | --- |
 | **NYC 2017 Topobathymetric LiDAR**, classified point cloud | WP1: replace the 2014 surfaces | NYC Open Data landing `7sc8-jtbz`; NOAA [InPort 64728](https://www.fisheries.noaa.gov/inport/item/64728) (point cloud) and [64732](https://www.fisheries.noaa.gov/inport/item/64732) (bare-earth DEM). The DEM bulk folder is `https://noaa-nos-coastal-lidar-pds.s3.us-east-1.amazonaws.com/dem/NYC_topobathy_BE_DEM_2017_9307/`. The NYS tile index layer "NYC - Topobathymetric 2017" is at `elevation.its.ny.gov` | Flown **3–17 May 2017, about 50% leaf-off**, so crowns may be thin or under-represented. Tiles are 2,500 × 2,500 ft. **Read the CRS and units from each LAZ header**: likely NY State Plane in feet, while the project grid is EPSG:32618 in metres. NOAA's copy has orthometric heights that can differ from the original. The whole city is about 180 GB, so download only tiles that intersect the Area A context box |
+| **NYS "NYC 2021" LiDAR collection** | Possible newer surface; not used in WP1 (see protocol) | Named in the NYS elevation index services at `elevation.its.ny.gov` (Historic and Latest collections). Details not found. Added 10 Dec 2026 | **Acquisition date, leaf condition, point density, download path unknown.** Query the index layer and read its metadata before proposing it in a protocol addendum |
+| **TNC/UVM NYC Land Cover 2021, canopy change 2017–2021, tree points and crowns** | WP1 data check 5 (report only); WP3 | Zenodo DOI 10.5281/zenodo.14053441, published 16 Dec 2024; 1.7 GB + 1.2 GB + 2.0 GB; EPSG:2263; CC BY-NC-SA 4.0. Added 10 Dec 2026 | Non-commercial licence. Captures only crowns above about 2.44 m and the top trees where crowns overlap. Not a census |
+| Hyperlocal Temperature Monitoring | WP4 plausibility check only | NYC Open Data `qdq3-9eqn`: hourly air temperature, about 475 sites, summers 2018–2019. Added 10 Dec 2026 | Air temperature, not Tmrt. Years do not match the LiDAR |
+| NYC Stormwater Flood Maps | WP7 rainfall scenarios | NYC Open Data collection (moderate 2.13 in/hr, extreme 3.66 in/hr with 2080 sea-level rise, limited 1.77 in/hr); feature services on `services2.arcgis.com`. Added 10 Dec 2026 | Verify layer IDs and whether any polygons fall in the core |
 | Newer USGS 3DEP collection over the Bronx | WP1, if newer than 2017 | Check the USGS 3DEP / EPT catalogue for an NYC collection after 2017 | The 2022 USACE topobathy NY extent sits at -73.44° to -71.91° longitude, which is east of the Bronx (about -73.93°), so it does not cover the study area |
 | 1995 Street Tree Census | WP3: growth from repeat censuses | NYC Open Data, search "1995 Street Tree Census" | Species codes and DBH classes differ between 1995, 2005 and 2015. Build a crosswalk |
 | **2025 Street Tree Census** (Trees Count 2025) | WP2 external test; WP3 growth | NYC Parks; not released as of 7 Dec 2026 | Street trees are measured with **vehicle-mounted LiDAR and machine learning**, not volunteers, so measurement error differs from 2015. Do not train on it until the WP2 and WP3 models are frozen |

@@ -1,6 +1,18 @@
 # WP1 protocol: make the existing results defensible
 
-**Status: DRAFT.** Waiting for the owner's choices on D1–D5. When they are filled in, commit this file on branch `wp1/defensible-results` and tag the commit `wp1-protocol-v1` **before** computing any WP1 outcome. After the tag, changes go in `protocol-addendum-N.md`, never in this file.
+**Status: FROZEN at tag `wp1-protocol-v1`.** On 10 Dec 2026 the owner chose the recommended option for D1–D5 (recorded below). No WP1 outcome had been computed when this was committed. From the tag onward, changes go in `protocol-addendum-N.md`, never in this file.
+
+## Owner decisions (10 Dec 2026)
+
+| ID | Choice |
+| --- | --- |
+| D1 | 2017 city LiDAR is the main surface. The 2014 surfaces are the sensitivity run |
+| D2 | Primary outcome O2 (added shade on hot sidewalk). O1, O3, O4 and O5 are secondary |
+| D3 | Weight = 1 + 1 for each of bus shelter, school, PLUTO land use 04 or 05 within 50 m. Maximum 4. A footfall proxy, not a measurement |
+| D4 | 15th of May, Jun, Jul, Aug, Sep 2025, hourly 08:00–19:00 EDT, skipping sun elevation below 10°. Sensitivity: every 7th day |
+| D5 | Option (b): at most 20% per species, 30% per genus, 40% per family in the new cohort. The existing-plus-new 10-20-30 check stays |
+
+Before the freeze the owner also asked for a search of newer open data and literature. It is written up in `docs/Data_and_Literature_Update_2026-12.md`. It changed no decision, outcome or pass rule. It added data check 5 below (report-only). A NYS "NYC 2021" LiDAR collection and TNC 2021 canopy products exist but were **not** adopted as the main surface, because their acquisition dates and leaf condition are unconfirmed. Adopting them would need a protocol addendum.
 
 ## Question
 
@@ -71,6 +83,7 @@ The maximum weight is 4. This is a proxy for footfall, not a measurement.
 2. **Buildings.** For footprints with `construction_year` < 2014, median |height 2017 − height 2014| < 0.5 m.
 3. **Canopy.** Report the IoU of the 2017 LiDAR canopy mask with the land-cover 2017 tree class (`he6d-2qns`) inside the core. Do not set a pass value: report it and describe the leaf-off effect.
 4. **Reproduction.** The 2014-surface run reproduces every published first-20 hourly value (the `first20_seasonal.py` check) before anything new is computed.
+5. **Independent canopy cross-check (report only).** Inside the core, compare the 2017-LiDAR canopy mask and the published crown evidence with the TNC/UVM 2021 canopy and crown polygons (Zenodo 10.5281/zenodo.14053441, CC BY-NC-SA 4.0). Report overlap and the number of 2021 crowns that have no match. Do not set a pass value, and do not use these data to change any plan. Remember that 2021 is four years after 2017, so differences include real canopy change.
 
 ## Not allowed
 
