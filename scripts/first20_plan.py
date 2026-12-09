@@ -162,8 +162,21 @@ def cohort_limits(cohort_cap):
 
 
 def select(
-    options, footprints, train, strategy, cap, evidence_only, limits, cohort=None
+    options,
+    footprints,
+    train,
+    strategy,
+    cap,
+    evidence_only,
+    limits,
+    cohort=None,
+    rank_key=None,
+    compute_gain=True,
 ):
+    """`rank_key(option, gain)` (WP1 baselines) replaces the published ordering
+    with its own tuple, smallest first; the feasibility rules are unchanged.
+    With compute_gain=False the marginal gain is not evaluated (reported as 0),
+    which a random or gain-free ranking does not need."""
     rows = list(options.itertuples())
     covered = np.zeros(train.size, bool)
     counts = Counter()
@@ -184,13 +197,18 @@ def select(
             if cohort and any(counts[g] >= cohort[g[0]] for g in groups):
                 continue
             ids = footprints[o.Index]
-            gain = np.count_nonzero(train[ids] & ~covered[ids])
-            key = ((-o.before_c,) if strategy == "heat_first" else ()) + (
-                -gain,
-                o.level,
-                o.ps_id,
-                o.species,
+            gain = (
+                np.count_nonzero(train[ids] & ~covered[ids]) if compute_gain else 0
             )
+            if rank_key is not None:
+                key = rank_key(o, gain)
+            else:
+                key = ((-o.before_c,) if strategy == "heat_first" else ()) + (
+                    -gain,
+                    o.level,
+                    o.ps_id,
+                    o.species,
+                )
             if best is None or key < best[0]:
                 best = key, o, gain
         if best is None:

@@ -66,7 +66,10 @@ def shares(chosen, options):
     return out
 
 
-def main(surface_dir, surface, sensitivity, out_root, tmrt=None):
+def prepare(surface_dir, surface, sensitivity, tmrt=None):
+    """Everything both the re-selection and the baselines need: the shade model
+    on the chosen surface and D4 grid, the cover cache, the candidate options
+    (with baseline heat from `tmrt` if given), and every option's footprint."""
     times, skipped = season_grid(sensitivity)
     model = SidewalkShadows(times=times, lidar_dir=surface_dir)
     cache = CoverCache(model, surface)
@@ -83,13 +86,28 @@ def main(surface_dir, surface, sensitivity, out_root, tmrt=None):
         )
         heat = site_heat(model, tmrt, xy)
     sites, options, limits = inputs(heat)
-    cohort = cohort_limits(CAP)
     train = np.repeat(model.train, model.n)
-    footprints = []
-    for o in options.itertuples():
-        footprints.append(
-            cache.site(o.ps_id, o.x, o.y, round(o.width, 3), round(o.height, 3))
-        )
+    footprints = [
+        cache.site(o.ps_id, o.x, o.y, o.width, o.height) for o in options.itertuples()
+    ]
+    return {
+        "model": model,
+        "cache": cache,
+        "sites": sites,
+        "options": options,
+        "limits": limits,
+        "cohort": cohort_limits(CAP),
+        "train": train,
+        "footprints": footprints,
+        "skipped": skipped,
+    }
+
+
+def main(surface_dir, surface, sensitivity, out_root, tmrt=None):
+    ctx = prepare(surface_dir, surface, sensitivity, tmrt)
+    model, cache, options = ctx["model"], ctx["cache"], ctx["options"]
+    times, skipped, cohort = model.times, ctx["skipped"], ctx["cohort"]
+    limits, train, footprints = ctx["limits"], ctx["train"], ctx["footprints"]
     name = surface + ("_week7" if sensitivity else "")
     out = Path(out_root) / name
     out.mkdir(parents=True, exist_ok=True)
@@ -101,7 +119,6 @@ def main(surface_dir, surface, sensitivity, out_root, tmrt=None):
         f"- Rays truncated at the grid edge: {model.truncated}",
         f"- Cohort cap D5: at most {cohort['species']} per species, {cohort['genus']} per genus, {cohort['family']} per family of {TARGET} new trees",
         f"- Candidate site-species pairs: {len(options)}; sidewalk pixels: {model.n}",
-        f"- Cache: {cache.misses} traced, {cache.hits} reused",
         "- Baseline site heat: "
         + (f"recomputed from {Path(tmrt).name} (10 m rule)" if tmrt else "published 2014 values"),
         "",
@@ -142,7 +159,7 @@ def main(surface_dir, surface, sensitivity, out_root, tmrt=None):
                 }
             )
         pd.DataFrame(plan).to_csv(
-            out / f"plan_{strategy}.csv", index=False, float_format="%.4f"
+            out / f"plan_{strategy}.csv", index=False, float_format="%.6f"
         )
     (out / "feasibility.md").write_text("\n".join(notes) + "\n")
     print("\n".join(notes))

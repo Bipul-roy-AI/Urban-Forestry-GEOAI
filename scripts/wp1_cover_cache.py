@@ -54,10 +54,13 @@ class CoverCache:
         self.misses = 0
 
     def path(self, ps_id, width, height):
-        return self.dir / f"site_{ps_id}_d{width:.3f}_h{height:.3f}.npz"
+        return self.dir / f"site_{ps_id}_d{width:.6f}_h{height:.6f}.npz"
 
     def site(self, ps_id, x, y, width, height):
-        """Receiver ids shaded by one crown, from cache or by tracing it now."""
+        """Receiver ids shaded by one crown, from cache or by tracing it now.
+        Crown size is rounded to 1 micrometre so the file name is stable; both
+        reading and tracing use the rounded value."""
+        width, height = round(float(width), 6), round(float(height), 6)
         path = self.path(ps_id, width, height)
         if path.exists():
             z = np.load(path)
@@ -91,11 +94,7 @@ class CoverCache:
             raise ValueError(f"Plan is missing columns: {missing}")
         parts = [
             self.site(
-                r.ps_id,
-                r.x,
-                r.y,
-                round(r.crown_diameter_m * scale, 3),
-                round(r.height_m * scale, 3),
+                r.ps_id, r.x, r.y, r.crown_diameter_m * scale, r.height_m * scale
             )
             for r in plan.itertuples()
         ]
@@ -127,11 +126,11 @@ def _selftest():
         cache = CoverCache(model, "selftest2014", root=tmp)
         for scale in (1.0, 0.75):
             for strategy, plan in sel.groupby("strategy"):
-                # Round the same way the cache does, so both paths trace the
-                # identical crown. Rounding to 1 mm is far below the 1 m grid.
+                # Round the same way the cache does (1 micrometre), so both
+                # paths trace the identical crown.
                 rounded = plan.copy()
-                rounded["crown_diameter_m"] = rounded.crown_diameter_m.round(3)
-                rounded["height_m"] = rounded.height_m.round(3)
+                rounded["crown_diameter_m"] = rounded.crown_diameter_m.round(6)
+                rounded["height_m"] = rounded.height_m.round(6)
                 want = direct_cover(model, rounded, scale)
                 got = cache.plan(rounded, scale)
                 if not np.array_equal(want, got):
@@ -146,7 +145,7 @@ def _selftest():
         # Reject a cache that belongs to another fingerprint.
         first = next(rounded.itertuples())
         victim = cache.path(
-            first.ps_id, round(first.crown_diameter_m, 3), round(first.height_m, 3)
+            first.ps_id, round(first.crown_diameter_m, 6), round(first.height_m, 6)
         )
         if not victim.exists():
             raise ValueError("Self-test could not find the file it meant to corrupt")

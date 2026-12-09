@@ -68,3 +68,45 @@ def site_heat(model, tmrt_tif, sites, radius=10):
             }
         )
     return pd.DataFrame(out)
+
+
+# Families of the genera that occur in the published balanced plan or the
+# native pool. Entered by hand from standard (APG IV) classification, not from a
+# project data file: verify before quoting a family share outside this project.
+GENUS_FAMILY = {
+    "Tilia": "Malvaceae",
+    "Prunus": "Rosaceae",
+    "Amelanchier": "Rosaceae",
+    "Crataegus": "Rosaceae",
+    "Malus": "Rosaceae",
+    "Gymnocladus": "Fabaceae",
+    "Gleditsia": "Fabaceae",
+    "Maackia": "Fabaceae",
+    "Quercus": "Fagaceae",
+    "Ostrya": "Betulaceae",
+    "Carpinus": "Betulaceae",
+    "Corylus": "Betulaceae",
+    "Koelreuteria": "Sapindaceae",
+    "Syringa": "Oleaceae",
+    "Nyssa": "Nyssaceae",
+    "Zelkova": "Ulmaceae",
+    "Ginkgo": "Ginkgoaceae",
+    "Liquidambar": "Altingiaceae",
+}
+
+
+def diversity_shares(species):
+    """O5: largest species, genus and family shares (percent) among new trees.
+    Cultivar names are reduced to the parent species. Unknown genera count as
+    their own 'unknown' family and are reported, never silently dropped."""
+    s = pd.Series(list(species)).astype(str).str.replace("'", "", regex=False)
+    parent = s.str.split().str[:2].str.join(" ")
+    genus = s.str.split().str[0]
+    family = genus.map(GENUS_FAMILY).fillna("unknown")
+    n = len(s)
+    out = {"n_trees": n, "unknown_family_trees": int((family == "unknown").sum())}
+    for name, col in (("species", parent), ("genus", genus), ("family", family)):
+        top = col.value_counts()
+        out[f"largest_{name}"] = top.index[0] if n else ""
+        out[f"largest_{name}_pct"] = round(100 * top.iloc[0] / n, 1) if n else 0.0
+    return out

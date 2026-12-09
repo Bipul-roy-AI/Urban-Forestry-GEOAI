@@ -69,16 +69,20 @@ New script: `scripts/wp1_exposure_weights.py`. Follow the D3 definition in the p
 Status: `--cohort-cap` and `--out-dir` (always together) exist in `first20_plan.py` and `native_pilot.py`. Default runs of both leave every published output unchanged. The capped native plan is in `outputs/wp1/plans/native/` (feasible; 80 of 97 trees, see its `feasibility.md`). `scripts/wp1_reselect.py` does the first-20 re-selection under D1, D4 and D5 and exits with status 2 if a plan cannot reach 20 trees. Run it as soon as `data/raw/lidar2017` exists:
 `python wp1_reselect.py --surface-dir ../data/raw/lidar2017 --surface 2017`, then again with `--surface-dir ../data/raw/lidar --surface 2014` and each with `--sensitivity-grid`. A trial on the 2014 surface with the D4 grid reached 20 trees for both strategies; that trial is not a result and was not kept. The every-7th-day grid is read as 15 May to 15 Sep 2025 in steps of 7 days. That reading is an interpretation of D4, so the owner should confirm it.
 
-### T7. Baselines. Not done ☐
+### T7. Baselines. Code done ◐ (9 Dec 2026): runs wait for the 2017 surface and its Tmrt (T2, T4)
 
 New script: `scripts/wp1_baselines.py`. Build the four baselines in the protocol, with the same tree counts and constraints, a fixed seed of 2026, and the T3 cache. Write them to `outputs/wp1/baselines/`.
 
-### T8. Score everything. Not done ☐
+Status: `scripts/wp1_baselines.py` builds all four with the published feasibility rules (via `first20_plan.select(rank_key=...)`), the D5 cap and seed 2026 with 1,000 kept draws. The greedy baseline optimises O2 itself. Tie-breaks are by evidence level, site id and species. Run: `python wp1_baselines.py --surface-dir ../data/raw/lidar2017 --surface 2017 --tmrt ../outputs/wp1/tmrt_baseline_2017.tif`, then the same for `--surface 2014` with the published `../outputs/mott_haven_sidewalk_heat.tif`, each also with `--sensitivity-grid`. A trial on the 2014 surface ran in about 40 s and produced 20-tree plans for all four; it was not kept.
+
+### T8. Score everything. Code done ◐ (9 Dec 2026): reproduction gates pass; scoring runs wait for T2, T4, T5
 
 New script: `scripts/wp1_score.py`, generalised from `first20_seasonal.py`.
 - Input: any plan CSV with `ps_id, species, crown_diameter_m, height_m`.
 - Output: O1–O5 per plan × surface × crown scale × sun position in `outputs/wp1/scores_hourly.csv`, plus a summary JSON.
 - It must reproduce `outputs/review/first20_seasonal_summary.json` exactly when run on the 2014 surface with that grid.
+
+Status: `scripts/wp1_score.py` has two gates that pass now: `python wp1_score.py --reproduce-review --reproduce-native` reproduces the review summary exactly (all results, monthly means, pixel counts) and the published native-pilot hourly shade exactly (native and balanced, both crown sizes). The native/balanced reproduction also shows that the per-site union is a valid way to score those plans. Scoring takes `label=path` plan files, `--tmrt`, optional `--weights` (T5), `--grid main|week7|review`, `--pair A,B` and `--include-published`. It reports O1, O2, O3 (when weights exist), O4 and O5, the share of sun positions where plan A is at least plan B, the season-mean ratio (for pass rule b), and each plan's percentile among the random draws. Site coordinates always come from `data/processed/sites_area_a.csv`. Family names for O5 come from a small hand-entered genus table in `wp1_common.py` that the owner should verify.
 
 ### T9. Report. Not done ☐
 
