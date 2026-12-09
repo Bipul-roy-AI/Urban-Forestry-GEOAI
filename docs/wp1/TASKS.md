@@ -58,13 +58,16 @@ New script: `scripts/wp1_exposure_weights.py`. Follow the D3 definition in the p
 
 **Done when:** the raster is on the sidewalk grid and the weight counts are reported.
 
-### T6. Cohort cap and re-selection. Not done ☐
+### T6. Cohort cap and re-selection. Partly done ◐ (9 Dec 2026): code and native plan done; first-20 re-selection waits for the 2017 surface (T2)
 
 1. Add `--cohort-cap species,genus,family` to `first20_plan.py` and `native_pilot.py`. The default is off, which reproduces the published plans exactly.
 2. Re-select the plans once with the D1 surface, the D4 grid and the D5 cap. Write them to `outputs/wp1/plans/`.
 3. If the cap is infeasible, write that in `outputs/wp1/plans/feasibility.md` and stop for owner input.
 
 **Done when:** new plan CSVs exist and the default runs still reproduce the published plans.
+
+Status: `--cohort-cap` and `--out-dir` (always together) exist in `first20_plan.py` and `native_pilot.py`. Default runs of both leave every published output unchanged. The capped native plan is in `outputs/wp1/plans/native/` (feasible; 80 of 97 trees, see its `feasibility.md`). `scripts/wp1_reselect.py` does the first-20 re-selection under D1, D4 and D5 and exits with status 2 if a plan cannot reach 20 trees. Run it as soon as `data/raw/lidar2017` exists:
+`python wp1_reselect.py --surface-dir ../data/raw/lidar2017 --surface 2017`, then again with `--surface-dir ../data/raw/lidar --surface 2014` and each with `--sensitivity-grid`. A trial on the 2014 surface with the D4 grid reached 20 trees for both strategies; that trial is not a result and was not kept. The every-7th-day grid is read as 15 May to 15 Sep 2025 in steps of 7 days. That reading is an interpretation of D4, so the owner should confirm it.
 
 ### T7. Baselines. Not done ☐
 

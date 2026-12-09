@@ -1,0 +1,42 @@
+taxon,native_NY_region,native_NY_region_match_level,screen,native_stock_scope,pdf_page,source_url
+Ginkgo biloba,no,species,outside verified pool,,,
+Quercus spp. 'Fastigiata',,,outside verified pool,,,
+Liquidambar styraciflua,yes,species,included,species,28.0,https://www.nybg.org/content/uploads/2017/08/NYBG_NYCEcoFlora_Checklist_1Aug.pdf#page=28
+Metasequoia glyptostroboides,no,species,outside verified pool,,,
+Taxodium distichum,no,infraspecific,outside verified pool,,,
+Tilia cordata,no,species,outside verified pool,,,
+Gymnocladus dioicus,,,outside verified pool,,,
+Gleditsia triacanthos var. inermis,no,species,outside verified pool,,,
+Quercus rubra,yes,species,included,species,37.0,https://www.nybg.org/content/uploads/2017/08/NYBG_NYCEcoFlora_Checklist_1Aug.pdf#page=37
+Quercus bicolor,yes,species,included,species,37.0,https://www.nybg.org/content/uploads/2017/08/NYBG_NYCEcoFlora_Checklist_1Aug.pdf#page=37
+Quercus imbricaria,no,species,outside verified pool,,,
+Quercus palustris,yes,species,included,species,37.0,https://www.nybg.org/content/uploads/2017/08/NYBG_NYCEcoFlora_Checklist_1Aug.pdf#page=37
+Quercus phellos,yes,species,included,species,37.0,https://www.nybg.org/content/uploads/2017/08/NYBG_NYCEcoFlora_Checklist_1Aug.pdf#page=37
+Tilia americana,yes,species,included,var. americana or var. heterophylla,44.0,https://www.nybg.org/content/uploads/2017/08/NYBG_NYCEcoFlora_Checklist_1Aug.pdf#page=44
+Tilia x euchlora,hybrid-nonnative,species,outside verified pool,,,
+Tilia tomentosa,no,species,outside verified pool,,,
+Zelkova serrata,no,species,outside verified pool,,,
+Carpinus betulus,no,species,outside verified pool,,,
+Quercus robur,no,species,outside verified pool,,,
+Corylus colurna,no,species,outside verified pool,,,
+Nyssa sylvatica,yes,species,included,species,53.0,https://www.nybg.org/content/uploads/2017/08/NYBG_NYCEcoFlora_Checklist_1Aug.pdf#page=53
+Ostrya virginiana,yes,species,included,species,38.0,https://www.nybg.org/content/uploads/2017/08/NYBG_NYCEcoFlora_Checklist_1Aug.pdf#page=38
+Quercus acutissima,no,species,outside verified pool,,,
+Eucommia ulmoides,no,species,outside verified pool,,,
+Styphnolobium japonicum,no,species,outside verified pool,,,
+Koelreuteria paniculata,no,species,outside verified pool,,,
+Maackia amurensis,no,species,outside verified pool,,,
+Amelanchier sp.,yes,genus,resolve to species,,,
+Cercis canadensis,no,infraspecific,outside verified pool,,,
+Carpinus caroliniana,yes,infraspecific,included,subsp. virginiana,38.0,https://www.nybg.org/content/uploads/2017/08/NYBG_NYCEcoFlora_Checklist_1Aug.pdf#page=38
+Malus sp.,,,resolve to species,,,
+Crataegus sp.,,,resolve to species,,,
+Cornus mas,no,species,outside verified pool,,,
+Prunus virginiana 'Schubert',cultivar-of-native,species,named cultivar excluded,,,
+Syringa reticulata,no,infraspecific,outside verified pool,,,
+Prunus cerasifera,no,species,outside verified pool,,,
+Prunus 'Okame',hybrid-nonnative,cultivar,outside verified pool,,,
+Prunus padus,no,species,outside verified pool,,,
+Prunus sargentii,no,species,outside verified pool,,,
+Prunus serrulata 'Kwanzan',no,species,outside verified pool,,,
+Prunus x yedoensis,hybrid-nonnative,species,outside verified pool,,,

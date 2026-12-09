@@ -1,6 +1,7 @@
 """Reproduce the two constrained planting strategies under the published protocol."""
 
 from collections import Counter
+from pathlib import Path
 
 import geopandas as gpd
 import numpy as np
@@ -143,7 +144,20 @@ def inputs():
     return sites, options, limits
 
 
-def select(options, footprints, train, strategy, cap, evidence_only, limits):
+def cohort_limits(cohort_cap):
+    """Largest number of the TARGET new trees allowed per species, genus, family
+    for percentage caps such as (20, 30, 40) (WP1, decision D5)."""
+    if cohort_cap is None:
+        return None
+    return {
+        level: int(pct * TARGET // 100)
+        for level, pct in zip(("species", "genus", "family"), cohort_cap)
+    }
+
+
+def select(
+    options, footprints, train, strategy, cap, evidence_only, limits, cohort=None
+):
     rows = list(options.itertuples())
     covered = np.zeros(train.size, bool)
     counts = Counter()
@@ -160,6 +174,8 @@ def select(options, footprints, train, strategy, cap, evidence_only, limits):
                 continue
             groups = [("species", o.species), ("genus", o.genus), ("family", o.family)]
             if any(counts[g] >= limits[g] for g in groups):
+                continue
+            if cohort and any(counts[g] >= cohort[g[0]] for g in groups):
                 continue
             ids = footprints[o.Index]
             gain = np.count_nonzero(train[ids] & ~covered[ids])
@@ -184,7 +200,15 @@ def select(options, footprints, train, strategy, cap, evidence_only, limits):
     return selected
 
 
-def main():
+def main(cohort_cap=None, out_dir=None):
+    """Defaults reproduce the published plans. With `cohort_cap` (percentages of
+    the new trees per species, genus, family) pass `out_dir` as well, so that no
+    published file is overwritten."""
+    if (cohort_cap is None) != (out_dir is None):
+        raise ValueError("Pass cohort_cap and out_dir together, or neither")
+    out = OUT if out_dir is None else Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    cohort = cohort_limits(cohort_cap)
     sites, options, limits = inputs()
     model = SidewalkShadows()
     train = np.repeat(model.train, model.n)
@@ -227,7 +251,7 @@ def main():
             "published_native_full_plan_m2": expected,
             "rebuilt_native_full_plan_m2": actual,
         }
-    ).to_csv(OUT / "shadow_control.csv", index=False)
+    ).to_csv(out / "shadow_control.csv", index=False)
     sidewalk_results = model.sidewalks.copy()
     decisions = []
     hourly = []
@@ -239,7 +263,14 @@ def main():
     ]:
         for strategy in ["heat_first", "shade_first"]:
             chosen = select(
-                options, footprints[scale], train, strategy, cap, evidence_only, limits
+                options,
+                footprints[scale],
+                train,
+                strategy,
+                cap,
+                evidence_only,
+                limits,
+                cohort,
             )
             for rank, (idx, gain) in enumerate(chosen, 1):
                 o = options.loc[idx]
@@ -302,7 +333,7 @@ def main():
                         }
                     )
     sidewalk_results.to_crs(4326).to_file(
-        OUT / "heldout_sidewalk_shade.geojson", driver="GeoJSON", index=False
+        out / "heldout_sidewalk_shade.geojson", driver="GeoJSON", index=False
     )
     picks = pd.DataFrame(decisions).merge(
         pd.read_csv(DATA / "species/nyc_native_pilot_evidence.csv")[
@@ -313,12 +344,12 @@ def main():
         validate="many_to_one",
     )
     hours = pd.DataFrame(hourly)
-    picks.to_csv(OUT / "selections.csv", index=False, float_format="%.4f")
-    hours.to_csv(OUT / "hourly_shade.csv", index=False)
+    picks.to_csv(out / "selections.csv", index=False, float_format="%.4f")
+    hours.to_csv(out / "hourly_shade.csv", index=False)
     summary = hours.groupby(
         ["scenario", "strategy", "set", "n_sites", "expanded_soils"], as_index=False
     ).added_shade_m2.mean()
-    summary.to_csv(OUT / "comparison.csv", index=False)
+    summary.to_csv(out / "comparison.csv", index=False)
     # Site flags and public pollution values accompany every candidate, including exclusions.
     base = sites[
         [
@@ -362,13 +393,13 @@ def main():
                 base.basis.eq("provisional"), "outside selected 20", "screened out"
             ),
         )
-    base.to_csv(OUT / "site_screen_and_rank.csv", index=False, float_format="%.4f")
+    base.to_csv(out / "site_screen_and_rank.csv", index=False, float_format="%.4f")
     geo = gpd.GeoDataFrame(
         base, geometry=gpd.points_from_xy(base.x, base.y), crs=32618
     ).to_crs(4326)
-    geo.to_file(OUT / "site_screen_and_rank.geojson", driver="GeoJSON", index=False)
+    geo.to_file(out / "site_screen_and_rank.geojson", driver="GeoJSON", index=False)
     geo[geo.shade_first_rank.notna()].sort_values("shade_first_rank").to_file(
-        OUT / "priority20.geojson", driver="GeoJSON", index=False
+        out / "priority20.geojson", driver="GeoJSON", index=False
     )
     print(summary.query('set=="withheld"').to_string(index=False))
     print(
@@ -376,5 +407,18 @@ def main():
     )
 
 
+def parse_cap(text):
+    caps = tuple(float(v) for v in text.split(","))
+    if len(caps) != 3 or not all(0 < c <= 100 for c in caps):
+        raise ValueError("--cohort-cap needs three percentages: species,genus,family")
+    return caps
+
+
 if __name__ == "__main__":
-    main()
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--cohort-cap", type=parse_cap, default=None, help="e.g. 20,30,40")
+    ap.add_argument("--out-dir", default=None)
+    args = ap.parse_args()
+    main(args.cohort_cap, args.out_dir)

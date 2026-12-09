@@ -64,7 +64,10 @@ def options_for(site, pool):
     return options
 
 
-def solve(options, existing, pool):
+def solve(options, existing, pool, cohort_cap=None):
+    """`cohort_cap` (WP1, decision D5) is None for the published behaviour, or a
+    (species, genus, family) tuple of percentages. It limits each group's share
+    of the NEW trees alone, on top of the existing-plus-new 10-20-30 rule."""
     # Species shares use the parent species for cultivars, and genus-only inventory
     # entries contribute to the genus and family totals. All retained rows count in N.
     genus = existing.tree_species.fillna("").str.split().str[0]
@@ -96,6 +99,13 @@ def solve(options, existing, pool):
             else:
                 # 100 * (old + new in group) <= pct * (all retained + all planted).
                 limits.append((row - pct, pct * len(existing) - 100 * n_old))
+    if cohort_cap is not None:
+        for level, pct in zip(("species", "genus", "family"), cohort_cap):
+            for indices in options.groupby(level).indices.values():
+                row = np.zeros(len(options))
+                row[indices] = 100
+                # 100 * new in group <= pct * all new trees.
+                limits.append((row - pct, 0))
     matrix, upper = zip(*limits)
     constraints = [LinearConstraint(csr_matrix(np.vstack(matrix)), -np.inf, upper)]
     # Lexicographic objectives keep plant count ahead of any crown or species match.
@@ -128,7 +138,14 @@ def solve(options, existing, pool):
     return options.loc[fit.x > 0.5].copy()
 
 
-def main():
+def main(cohort_cap=None, out_dir=None):
+    """Defaults reproduce the published plan. With a cohort cap, pass `out_dir` so
+    no published file is overwritten; the cap and out_dir go together."""
+    if (cohort_cap is None) != (out_dir is None):
+        raise ValueError("Pass cohort_cap and out_dir together, or neither")
+    out = ROOT / "outputs" if out_dir is None else Path(out_dir)
+    plan_dir = DATA / "optimiser" if out_dir is None else Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
     kb = pd.read_csv(ROOT / "data/species/species_kb.csv")
     evidence = pd.read_csv(ROOT / "data/species/nyc_native_pilot_evidence.csv")
     approved = kb.loc[kb.nyc_approved].copy()
@@ -151,7 +168,7 @@ def main():
             "pdf_page",
             "source_url",
         ]
-    ].to_csv(ROOT / "outputs/native_species_screen.csv", index=False)
+    ].to_csv(out / "native_species_screen.csv", index=False)
     pool = approved[included].sort_values("taxon")
     baseline = pd.read_csv(DATA / "optimiser/plan_balanced_K30.csv").rename(
         columns={
@@ -201,7 +218,9 @@ def main():
     options = pd.DataFrame(
         [opt for site in sites.itertuples() for opt in options_for(site, pool)]
     )
-    selected = solve(options, core[core.plantable_status.eq("retain")], pool)
+    selected = solve(
+        options, core[core.plantable_status.eq("retain")], pool, cohort_cap
+    )
     result = sites.merge(selected, how="left", on="ps_id", validate="one_to_one")
     result["action"] = result.published_action
     skipped = result.published_action.eq("plant") & result.species.isna()
@@ -259,7 +278,7 @@ def main():
         "notes",
         "source_url",
     ]
-    result[fields].to_csv(DATA / "optimiser/plan_native_matched_K30.csv", index=False)
+    result[fields].to_csv(plan_dir / "plan_native_matched_K30.csv", index=False)
     to_wgs84 = Transformer.from_crs(32618, 4326, always_xy=True)
     features = []
     properties = [
@@ -293,7 +312,7 @@ def main():
                 "properties": attrs,
             }
         )
-    with (ROOT / "outputs/native_pilot_sites.geojson").open("w") as f:
+    with (out / "native_pilot_sites.geojson").open("w") as f:
         json.dump(
             {"type": "FeatureCollection", "features": features},
             f,
@@ -314,5 +333,18 @@ def main():
     )
 
 
+def parse_cap(text):
+    caps = tuple(float(v) for v in text.split(","))
+    if len(caps) != 3 or not all(0 < c <= 100 for c in caps):
+        raise ValueError("--cohort-cap needs three percentages: species,genus,family")
+    return caps
+
+
 if __name__ == "__main__":
-    main()
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--cohort-cap", type=parse_cap, default=None, help="e.g. 20,30,40")
+    ap.add_argument("--out-dir", default=None)
+    args = ap.parse_args()
+    main(args.cohort_cap, args.out_dir)
