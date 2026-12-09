@@ -120,7 +120,14 @@ def proposed_crowns(plan, field, scale, dtm, roofs, transform):
     return bottom, top
 
 
-def main():
+def main(lidar_dir=None, out_dir=None):
+    """Defaults reproduce the published native pilot. WP1 may pass another surface
+    folder (`lidar_dir`); it must then also pass its own `out_dir`, so that no
+    published output is overwritten."""
+    if (lidar_dir is None) != (out_dir is None):
+        raise ValueError("Pass lidar_dir and out_dir together, or neither")
+    out = OUT if out_dir is None else Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
     core = gpd.read_file(DATA / "aoi/area_a_core.geojson").to_crs(32618)
     sw = city_layer("52n9-sdep", "52n9-sdep_planimetric_sidewalk.geojson")
     sw = sw.clip(core).sort_values("source_id").reset_index(drop=True)
@@ -128,7 +135,7 @@ def main():
     if not sw.source_id.is_unique:
         raise ValueError("Duplicate sidewalk identifiers")
     buildings = city_layer("5zhs-2jue", "5zhs-2jue_building_footprints.geojson")
-    lidar = DATA / "raw/lidar"
+    lidar = DATA / "raw/lidar" if lidar_dir is None else Path(lidar_dir)
     # Include the full public context grid as the shadow-casting domain.
     with rasterio.open(lidar / "dtm_1m.tif") as f:
         dtm = f.read(1)
@@ -210,14 +217,14 @@ def main():
                     "total_shade_m2": int((baseline | shade).sum()),
                 }
             )
-    pd.DataFrame(totals).to_csv(OUT / "native_hourly_shade.csv", index=False)
+    pd.DataFrame(totals).to_csv(out / "native_hourly_shade.csv", index=False)
     layer = sw[["source_id", "geometry"]].copy()
     layer["sidewalk_pixels_m2"] = np.bincount(segment, minlength=len(sw) + 1)[1:]
     for (p, s), counts in sums.items():
         name = f"{p}_added_m2_at_{round(100 * s)}pct"
         layer[name] = (counts / len(times)).round(2)
     layer.to_crs(4326).to_file(
-        OUT / "native_sidewalk_shade.geojson", driver="GeoJSON", index=False
+        out / "native_sidewalk_shade.geojson", driver="GeoJSON", index=False
     )
     print(
         pd.DataFrame(totals)
@@ -227,4 +234,10 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--lidar-dir", default=None)
+    ap.add_argument("--out-dir", default=None)
+    args = ap.parse_args()
+    main(args.lidar_dir, args.out_dir)

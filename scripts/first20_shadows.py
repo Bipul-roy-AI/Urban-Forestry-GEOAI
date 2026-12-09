@@ -4,6 +4,8 @@ A receiver id includes both pixel and time. Set union then gives plan-level
 coverage even when neighbouring trees cast shadows on the same pixel.
 """
 
+from pathlib import Path
+
 import geopandas as gpd
 import numpy as np
 import pandas as pd
@@ -16,14 +18,20 @@ from rasterio.transform import rowcol
 
 
 class SidewalkShadows:
-    def __init__(self, times=None):
+    def __init__(self, times=None, lidar_dir=None):
         """Default times reproduce the published first-20 study and are checked
         against its archived baseline. Pass `times` (tz-aware) for other sun
         positions, e.g. the seasonal review in first20_seasonal.py. Rays that
         would leave the terrain grid are then truncated at its edge and the
-        number of truncated times is stored in `self.truncated`."""
+        number of truncated times is stored in `self.truncated`.
+
+        `lidar_dir` (WP1) selects another surface folder holding dsm_1m.tif and
+        dtm_1m.tif on the same grid. The default (None) is the 2014 folder used
+        by every published result. The archived-baseline check is skipped for
+        any other folder, because that baseline belongs to the 2014 surface."""
         custom = times is not None
-        folder = DATA / "raw/lidar"
+        other_surface = lidar_dir is not None
+        folder = Path(lidar_dir) if other_surface else DATA / "raw/lidar"
         with rasterio.open(folder / "dtm_1m.tif") as ds:
             self.t = ds.transform
             self.dtm = ds.read(1)
@@ -117,7 +125,7 @@ class SidewalkShadows:
             blocked = np.zeros(self.n, bool)
             for y, x, h in zip(dy, dx, rise):
                 blocked |= dsm[rr + y, cc + x] >= z + h
-            old = None if custom else historical.loc[t.isoformat()]
+            old = None if (custom or other_surface) else historical.loc[t.isoformat()]
             if old is not None and (
                 self.n != old.sidewalk_m2 or blocked.sum() != old.existing_shade_m2
             ):

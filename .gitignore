@@ -45,3 +45,7 @@ notes/
 
 # External audit document (kept local unless the author chooses to publish it)
 Urban_Forestry_GeoAI_PhD_Audit_and_Pilot_Plan.md
+
+# WP1 per-site cover cache (rebuildable) and large 2017 downloads
+outputs/wp1/cache/
+data/raw/lidar2017/laz/

@@ -34,13 +34,15 @@ New script: `scripts/download_lidar_2017.py`. Model it on `download_lidar.py`, w
 **Done when:** checks 1 and 2 pass (or a documented offset makes them pass), and check 3 is reported.
 **Traps:** NOAA's copy may have a different vertical datum from the original. Bathymetric classes and water points must be excluded. Leaf-off crowns look thinner than in summer.
 
-### T3. Generalise the shade model to a chosen surface. Not done ☐
+### T3. Generalise the shade model to a chosen surface. Done ☑ (9 Dec 2026)
 
 1. In `native_pilot_shade.py` and `first20_shadows.py`, add an optional `lidar_dir` argument, defaulting to the current 2014 folder.
 2. Default behaviour must stay byte-identical, so re-run T0's check.
 3. **Speed:** add a per-site cache. For each candidate site and crown size, store the covered `(time, pixel)` indices once in `outputs/wp1/cache/<surface>/<grid>/site_<ps_id>_<crown>.npz` (git-ignored). Any plan's shade is then the union of its sites' covers. Random-baseline draws need this, or they will take hours.
 
 **Done when:** published values reproduce, and a test plan scored from the cache equals the same plan traced directly.
+
+Result: `first20_seasonal.py` still reproduces all 12 published hours and leaves every published output unchanged. `python wp1_cover_cache.py --selftest` shows the cached union equals the direct trace for both published plans at 100% and 75% size, a second pass is served wholly from cache, and a cache file with a different fingerprint is rejected. `native_pilot_shade.py` takes `--lidar-dir` and `--out-dir` together or neither, so a 2017 run cannot overwrite published files. That script was edited but not re-run here, because it needs the full building footprint file, which is not in the workspace; its default path changed only in how the output folder is named.
 
 ### T4. Recompute the hot-sidewalk mask on the 2017 surface. Not done ☐
 
